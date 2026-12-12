@@ -219,6 +219,31 @@ canvas.pad.grammar-pad{height:196px}
 .quiz-actions .btn{padding:12px 22px;font-size:15px}
 .quiz-score{font-size:clamp(40px,10vw,60px);font-weight:900;line-height:1.15;margin:10px 0 4px}
 .quiz-score span{color:var(--accent)}
+[hidden]{display:none!important}
+/* カテゴリー別・書き取り復習テスト */
+.cat-test-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:color-mix(in srgb,var(--accent) 7%, var(--surface));border:1.5px solid color-mix(in srgb,var(--accent) 38%, transparent);border-radius:var(--radius);padding:16px 18px;margin:4px 0 16px}
+.cat-test-bar .ct-main{flex:1 1 260px;min-width:0}
+.cat-test-bar .ct-title{font-size:17px;font-weight:900}
+.cat-test-bar .ct-title .kr{color:var(--accent)}
+.cat-test-bar .ct-desc{font-size:14px;color:var(--muted);margin-top:2px}
+.cat-test-bar .btn.primary{padding:12px 22px;font-size:15px}
+.write-test{margin:4px 0 16px}
+canvas.pad.test-pad{height:240px}
+@media(max-width:760px){canvas.pad.test-pad{height:220px}}
+.wt-hint{font-size:14px;color:var(--muted);font-weight:700;margin:2px 0 0}
+.wt-pad{margin-top:16px}
+.wt-answer{margin-top:18px;border-radius:14px;padding:16px 18px;background:color-mix(in srgb,var(--teal) 9%, var(--surface));border:1.5px solid color-mix(in srgb,var(--teal) 40%, transparent)}
+.wt-answer .wt-answer-label{font-size:13px;font-weight:900;color:var(--teal);margin:0}
+.wt-answer-word{font-family:"Noto Sans KR",sans-serif;font-size:clamp(32px,8vw,44px);font-weight:900;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.wt-answer-sentence{font-family:"Noto Sans KR",sans-serif;font-size:clamp(23px,6vw,30px);font-weight:900;line-height:1.45;margin-top:4px;overflow-wrap:anywhere}
+.wt-answer-mean{font-size:17px;font-weight:700;margin-top:2px}
+.wt-answer-ex{margin-top:12px;background:var(--surface);border-radius:12px;padding:12px 14px}
+.wt-answer-ex .kr{font-size:19px;font-weight:700;line-height:1.55}
+.wt-answer-ex .jp{font-size:14px;color:var(--muted);margin-top:3px}
+.wt-answer-grammar{margin-top:10px;font-size:15px}
+.wt-answer-grammar .kr{font-weight:900;color:var(--accent);font-size:18px}
+.wt-casual{margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wt-casual .kr{font-size:20px;font-weight:700;color:color-mix(in srgb,var(--pink) 82%, var(--ink))}
 </style>
 </head>
 <body>
@@ -356,22 +381,38 @@ canvas.pad.grammar-pad{height:196px}
   <!-- ===== 単語 ===== -->
   <section id="view-word" class="view">
     <h2 class="sec">単語 <span class="kr">단어</span></h2>
-    <p class="secsub">TOPIK I（1〜2級）レベルの基本単語160語を、8つのテーマに分けました。各単語の右側（スマートフォンでは下）にあるメモ欄に、ペンや指で自由に書けます。例文も一緒に声に出して読んでみてください。</p>
+    <p class="secsub">TOPIK I（1〜2級）レベルの基本単語160語を、8つのテーマに分けました。各単語の右側（スマートフォンでは下）にあるメモ欄に、ペンや指で自由に書けます。例文も一緒に声に出して読んでみてください。テーマを選んで「書き取りテストを始める」を押すと、そのテーマの中からランダムに5問出題されます。日本語の意味を見て韓国語を書き、「答えを見る」で確認してください。</p>
     <nav class="catnav" id="vocabNav" aria-label="単語のテーマ"></nav>
-    <div class="toolbar">
+    <div class="cat-test-bar" id="vocabTestBar">
+      <div class="ct-main">
+        <div class="ct-title">書き取り復習テスト <span class="kr">쓰기 복습 테스트</span></div>
+        <div class="ct-desc" id="vocabTestDesc"></div>
+      </div>
+      <button type="button" class="btn primary" id="vocabTestStart">書き取りテストを始める</button>
+    </div>
+    <div class="write-test" id="vocabWriteTest" hidden></div>
+    <div class="toolbar" id="vocabToolbar">
       <input class="search" id="vocabSearch" type="search" placeholder="単語を検索（韓国語・日本語）" aria-label="単語を検索">
       <button class="btn" id="toggleMeanings" type="button">意味を隠す</button>
       <span class="statline" id="vocabStat"></span>
     </div>
-    <p class="small" style="margin:-6px 0 16px">ペンメモと文字メモは、このブラウザに自動で保存され、画面を閉じて開き直しても残ります。録音した声は、この画面を開いている間だけ残ります。録音ボタンを押すと、ブラウザがマイクの許可を求めます。 <span id="memoSaveStatus" class="memo-save-status" role="status" aria-live="polite" style="font-weight:700;color:var(--teal)"></span></p>
+    <p class="small" id="vocabNote" style="margin:-6px 0 16px">ペンメモと文字メモは、このブラウザに自動で保存され、画面を閉じて開き直しても残ります。録音した声は、この画面を開いている間だけ残ります。録音ボタンを押すと、ブラウザがマイクの許可を求めます。 <span id="memoSaveStatus" class="memo-save-status" role="status" aria-live="polite" style="font-weight:700;color:var(--teal)"></span></p>
     <div class="vocab-list" id="vocabList"></div>
   </section>
 
   <!-- ===== 文法 ===== -->
   <section id="view-grammar" class="view">
     <h2 class="sec">文法 <span class="kr">문법</span></h2>
-    <p class="secsub">TOPIK I（1〜2級）レベルの初級文法24項目です。「意味 → 作り方 → 例文」の順に確認し、例文の音声を聞いて真似してみてください。例文は、誰にでも使える<strong>丁寧な言い方</strong>と、親しい友だち同士で使う<strong>タメ口</strong>の両方を載せています。タメ口は助詞を落としたり言葉を縮めたりした、実際の会話らしい言い方です。目上の人や初対面の人には使わないでください。例文の横（スマートフォンでは下）には、ペンや指で書ける欄があります。「聞く」ボタンはその欄の中に入っているので、聞きながら書いて練習できます。書いた内容はこのブラウザに自動で保存され、画面を閉じて開き直しても残ります。 <span class="memo-save-status" role="status" aria-live="polite" style="font-weight:700;color:var(--teal)"></span></p>
+    <p class="secsub">TOPIK I（1〜2級）レベルの初級文法24項目です。「意味 → 作り方 → 例文」の順に確認し、例文の音声を聞いて真似してみてください。例文は、誰にでも使える<strong>丁寧な言い方</strong>と、親しい友だち同士で使う<strong>タメ口</strong>の両方を載せています。タメ口は助詞を落としたり言葉を縮めたりした、実際の会話らしい言い方です。目上の人や初対面の人には使わないでください。例文の横（スマートフォンでは下）には、ペンや指で書ける欄があります。「聞く」ボタンはその欄の中に入っているので、聞きながら書いて練習できます。書いた内容はこのブラウザに自動で保存され、画面を閉じて開き直しても残ります。単元を選んで「書き取りテストを始める」を押すと、その単元の中からランダムに5問出題されます。日本語の文を見て韓国語の文を書き、「答えを見る」で確認してください（「すべて」を選ぶと全単元から出題されます）。 <span class="memo-save-status" role="status" aria-live="polite" style="font-weight:700;color:var(--teal)"></span></p>
     <nav class="catnav" id="grammarNav" aria-label="文法の単元"></nav>
+    <div class="cat-test-bar" id="grammarTestBar">
+      <div class="ct-main">
+        <div class="ct-title">書き取り復習テスト <span class="kr">쓰기 복습 테스트</span></div>
+        <div class="ct-desc" id="grammarTestDesc"></div>
+      </div>
+      <button type="button" class="btn primary" id="grammarTestStart">書き取りテストを始める</button>
+    </div>
+    <div class="write-test" id="grammarWriteTest" hidden></div>
     <div class="grammar-list" id="grammarList"></div>
   </section>
 
@@ -1101,7 +1142,9 @@ document.getElementById('vocabNav').addEventListener('click', function(e){
   var b = e.target.closest('[data-vocab-cat]'); if(!b) return;
   vocabCat = Number(b.getAttribute('data-vocab-cat'));
   document.getElementById('vocabSearch').value = '';
+  endWriteTest('vocab'); /* テーマを切り替えたら、進行中のテストは終了して一覧に戻す */
   renderVocabCategory();
+  refreshWriteTestBar('vocab');
 });
 document.getElementById('vocabSearch').addEventListener('input', function(){
   var q = this.value.trim().toLowerCase();
@@ -1183,9 +1226,243 @@ document.getElementById('grammarNav').innerHTML = '<button type="button" data-gr
 document.getElementById('grammarNav').addEventListener('click', function(e){
   var b = e.target.closest('[data-grammar-unit]'); if(!b) return;
   grammarUnit = Number(b.getAttribute('data-grammar-unit'));
+  endWriteTest('grammar'); /* 単元を切り替えたら、進行中のテストは終了して一覧に戻す */
   renderGrammar();
+  refreshWriteTestBar('grammar');
 });
 renderGrammar();
+
+/* ---- カテゴリー別・書き取り復習テスト ----
+   単語はテーマごと、文法は単元ごとに、その中からランダムに5問出題する。
+   日本語を見てペンで韓国語を書き、「答えを見る」で正解を表示してから
+   次の問題へ進む。書いた内容は保存しない（その場の練習用）。
+   テスト中は答えが見えてしまわないよう、一覧を隠す。 */
+var writeTests = {
+  vocab:   { area:document.getElementById('vocabWriteTest'),   bar:document.getElementById('vocabTestBar'),
+             desc:document.getElementById('vocabTestDesc'),     startBtn:document.getElementById('vocabTestStart'),
+             hideIds:['vocabToolbar','vocabNote','vocabList'],  backLabel:'単語一覧に戻る',
+             questions:null, idx:0, revealed:false, categoryLabel:'' },
+  grammar: { area:document.getElementById('grammarWriteTest'), bar:document.getElementById('grammarTestBar'),
+             desc:document.getElementById('grammarTestDesc'),   startBtn:document.getElementById('grammarTestStart'),
+             hideIds:['grammarList'],                           backLabel:'文法一覧に戻る',
+             questions:null, idx:0, revealed:false, categoryLabel:'' }
+};
+function writeTestCategoryLabel(kind){
+  if(kind === 'vocab') return (vocabCat + 1) + ' ' + VOCAB[vocabCat].name + ' ' + VOCAB[vocabCat].kr;
+  return grammarUnit === -1 ? 'すべての単元' : (grammarUnit + 1) + ' ' + GRAMMAR_UNITS[grammarUnit];
+}
+function refreshWriteTestBar(kind){
+  var t = writeTests[kind];
+  t.desc.textContent = '「' + writeTestCategoryLabel(kind) + '」の中からランダムに5問出題します。'
+    + (kind === 'vocab'
+        ? '日本語の意味を見て、韓国語の単語をペンで書いてください。'
+        : '日本語の文を見て、韓国語の文をペンで書いてください。');
+}
+function makeVocabWriteQuestions(){
+  return shuffleArr(VOCAB[vocabCat].words).slice(0, 5).map(function(w){
+    return {
+      label:'この意味の韓国語の単語を書いてください',
+      prompt:w[1], hint:'',
+      answerHTML:'<p class="wt-answer-label">正解</p>'
+        + '<div class="wt-answer-word kr">' + esc(w[0]) + '</div>'
+        + '<div class="wt-answer-mean">' + esc(w[1]) + '</div>'
+        + '<div class="wt-answer-ex"><div class="kr">' + esc(w[2]) + '</div><div class="jp">' + esc(w[3]) + '</div></div>'
+        + '<div class="controls"><button type="button" class="btn primary" data-say="' + esc(w[0]) + '">▶ 単語を聞く</button>'
+        + '<button type="button" class="btn" data-say="' + esc(w[2]) + '">▶ 例文を聞く</button></div>'
+    };
+  });
+}
+function makeGrammarWriteQuestions(){
+  var pool = GRAMMAR.filter(function(g){ return grammarUnit === -1 || g[0] === grammarUnit; });
+  return shuffleArr(pool).slice(0, 5).map(function(g){
+    var ex = g[5][Math.floor(Math.random() * g[5].length)];
+    return {
+      label:'この意味の韓国語の文を書いてください（丁寧な言い方で）',
+      prompt:ex[1], hint:'ヒント：文法 ' + g[2] + ' を使います',
+      answerHTML:'<p class="wt-answer-label">正解</p>'
+        + '<div class="wt-answer-sentence kr">' + esc(ex[0]) + '</div>'
+        + '<div class="wt-answer-mean">' + esc(ex[1]) + '</div>'
+        + (ex[2] ? '<div class="wt-casual"><span class="speech-tag casual">タメ口</span><span class="kr">' + esc(ex[2]) + '</span></div>' : '')
+        + '<div class="wt-answer-grammar">文法：<span class="kr">' + esc(g[1]) + '</span> ' + esc(g[2]) + '</div>'
+        + '<div class="controls"><button type="button" class="btn primary" data-say="' + esc(ex[0]) + '">▶ 丁寧を聞く</button>'
+        + (ex[2] ? '<button type="button" class="btn" data-say="' + esc(ex[2]) + '">▶ タメ口を聞く</button>' : '')
+        + '</div>'
+    };
+  });
+}
+/* テスト用のペン欄。単語メモと違い、書いた内容は保存しない。
+   一画の間は欄の位置を測り直さないなど、メモ欄と同じ工夫で遅れを防ぐ。 */
+function setupTestPad(canvas){
+  var W = 900, H = 460;
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext('2d', { desynchronized:true });
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  var inkColor = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? '#f1f2f7' : '#191c26';
+  var mode = 'pen', width = 4, activePointer = null, lastX = 0, lastY = 0;
+  var rectLeft = 0, rectTop = 0, scaleX = 1, scaleY = 1;
+  function drawSegment(x1, y1, x2, y2){
+    if(mode === 'eraser'){ ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 34; }
+    else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = inkColor; ctx.lineWidth = width; }
+    ctx.beginPath(); ctx.moveTo(x1, y1);
+    ctx.lineTo(x2 === x1 ? x2 + 0.1 : x2, y2 === y1 ? y2 + 0.1 : y2); ctx.stroke();
+  }
+  function pos(e){ return [(e.clientX - rectLeft) * scaleX, (e.clientY - rectTop) * scaleY]; }
+  ['selectstart','contextmenu','dragstart'].forEach(function(type){
+    canvas.addEventListener(type, function(e){ e.preventDefault(); });
+  });
+  canvas.addEventListener('touchstart', function(e){ e.preventDefault(); }, { passive:false });
+  canvas.addEventListener('pointerdown', function(e){
+    if(activePointer !== null) return;
+    e.preventDefault(); activePointer = e.pointerId;
+    document.body.classList.add('drawing');
+    var sel = window.getSelection && window.getSelection();
+    if(sel && sel.removeAllRanges) sel.removeAllRanges();
+    var rc = canvas.getBoundingClientRect();
+    rectLeft = rc.left; rectTop = rc.top;
+    scaleX = rc.width ? W / rc.width : 1;
+    scaleY = rc.height ? H / rc.height : 1;
+    var p = pos(e); lastX = p[0]; lastY = p[1];
+    drawSegment(p[0], p[1], p[0], p[1]);
+    if(canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', function(e){
+    if(activePointer !== e.pointerId) return;
+    e.preventDefault();
+    var events = (e.getCoalescedEvents ? e.getCoalescedEvents() : null);
+    if(!events || !events.length) events = [e];
+    for(var i = 0; i < events.length; i++){
+      var p = pos(events[i]);
+      var dx = p[0] - lastX, dy = p[1] - lastY;
+      if(dx*dx + dy*dy < 9) continue;
+      drawSegment(lastX, lastY, p[0], p[1]);
+      lastX = p[0]; lastY = p[1];
+    }
+  });
+  function end(e){
+    if(activePointer !== e.pointerId) return;
+    activePointer = null;
+    document.body.classList.remove('drawing');
+  }
+  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  var tools = canvas.closest('.memo').querySelector('.memo-tools');
+  tools.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return; var act = b.getAttribute('data-act');
+    tools.querySelectorAll('button').forEach(function(x){
+      var a = x.getAttribute('data-act');
+      if((act==='pen'||act==='eraser') && (a==='pen'||a==='eraser')) x.classList.remove('on');
+      if((act==='thin'||act==='thick') && (a==='thin'||a==='thick')) x.classList.remove('on');
+    });
+    if(act !== 'clear') b.classList.add('on');
+    if(act === 'pen') mode = 'pen';
+    else if(act === 'eraser') mode = 'eraser';
+    else if(act === 'thin') width = 4;
+    else if(act === 'thick') width = 9;
+    else if(act === 'clear') ctx.clearRect(0, 0, W, H);
+  });
+}
+function scrollWriteTestIntoView(kind){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  writeTests[kind].area.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'start' });
+}
+function startWriteTest(kind){
+  var t = writeTests[kind];
+  t.categoryLabel = writeTestCategoryLabel(kind);
+  t.questions = (kind === 'vocab') ? makeVocabWriteQuestions() : makeGrammarWriteQuestions();
+  t.idx = 0; t.revealed = false;
+  t.bar.hidden = true;
+  t.hideIds.forEach(function(id){ document.getElementById(id).hidden = true; });
+  t.area.hidden = false;
+  renderWriteQuestion(kind);
+  scrollWriteTestIntoView(kind);
+}
+function endWriteTest(kind){
+  var t = writeTests[kind];
+  if(!t.questions && t.area.hidden) return;
+  t.questions = null; t.idx = 0; t.revealed = false;
+  t.area.innerHTML = '';
+  t.area.hidden = true;
+  t.bar.hidden = false;
+  t.hideIds.forEach(function(id){ document.getElementById(id).hidden = false; });
+}
+function renderWriteQuestion(kind){
+  var t = writeTests[kind];
+  var q = t.questions[t.idx];
+  var last = t.idx + 1 >= t.questions.length;
+  t.revealed = false;
+  t.area.innerHTML = '<div class="quiz-card">'
+    + '<div class="quiz-top"><span>' + (t.idx + 1) + ' / ' + t.questions.length + '問目</span>'
+    + '<span class="quiz-kind">書き取りテスト</span>'
+    + '<span>' + esc(t.categoryLabel) + '</span></div>'
+    + '<div class="quiz-progress" aria-hidden="true"><span style="width:' + Math.round(t.idx / t.questions.length * 100) + '%"></span></div>'
+    + '<p class="quiz-label">' + esc(q.label) + '</p>'
+    + '<div class="quiz-prompt jp">' + esc(q.prompt) + '</div>'
+    + (q.hint ? '<p class="wt-hint">' + esc(q.hint) + '</p>' : '')
+    + '<div class="memo wt-pad"><h3>ここにペンや指で書いてください</h3>'
+    + '<div class="memo-tools"><button type="button" data-act="pen" class="on">ペン</button><button type="button" data-act="eraser">消しゴム</button><button type="button" data-act="thin" class="on">細く</button><button type="button" data-act="thick">太く</button><button type="button" data-act="clear">全部消す</button></div>'
+    + '<canvas class="pad test-pad" aria-label="答えを書く欄"></canvas></div>'
+    + '<div class="wt-answer" role="status" aria-live="polite" hidden>' + q.answerHTML + '</div>'
+    + '<div class="quiz-actions">'
+    + '<button type="button" class="btn primary" data-wt-reveal>答えを見る</button>'
+    + '<button type="button" class="btn primary" data-wt-next hidden>' + (last ? '結果を見る' : '次の問題へ') + '</button>'
+    + '<button type="button" class="btn" data-wt-quit>テストをやめる</button>'
+    + '<span class="small">※ 書いてから「答えを見る」を押してください</span>'
+    + '</div></div>';
+  setupTestPad(t.area.querySelector('canvas.pad'));
+}
+function revealWriteAnswer(kind){
+  var t = writeTests[kind];
+  if(!t.questions || t.revealed) return;
+  t.revealed = true;
+  /* 欄を描き直すと書いた文字が消えるため、答えとボタンの表示だけを切り替える */
+  var answer = t.area.querySelector('.wt-answer');
+  answer.hidden = false;
+  t.area.querySelector('[data-wt-reveal]').hidden = true;
+  t.area.querySelector('[data-wt-next]').hidden = false;
+  t.area.querySelector('.quiz-progress span').style.width =
+    Math.round((t.idx + 1) / t.questions.length * 100) + '%';
+  var rect = answer.getBoundingClientRect();
+  if(rect.bottom > window.innerHeight){
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollBy({ top: rect.bottom - window.innerHeight + 16, behavior: reduce ? 'auto' : 'smooth' });
+  }
+}
+function renderWriteResult(kind){
+  var t = writeTests[kind];
+  t.area.innerHTML = '<div class="quiz-card" style="text-align:center">'
+    + '<p class="quiz-label">書き取りテスト完了</p>'
+    + '<div class="quiz-score"><span>' + t.questions.length + '</span>問 書き終わりました</div>'
+    + '<p style="margin:6px 0 0">「' + esc(t.categoryLabel) + '」の書き取り、お疲れさまでした。'
+    + 'もう一度やると、別の5問がランダムに出題されます。</p>'
+    + '<div class="quiz-actions" style="justify-content:center">'
+    + '<button type="button" class="btn primary" data-wt-restart>新しい5問でもう一度</button>'
+    + '<button type="button" class="btn" data-wt-quit>' + esc(t.backLabel) + '</button>'
+    + '</div></div>';
+  scrollWriteTestIntoView(kind);
+}
+['vocab','grammar'].forEach(function(kind){
+  var t = writeTests[kind];
+  refreshWriteTestBar(kind);
+  t.startBtn.addEventListener('click', function(){ startWriteTest(kind); });
+  t.area.addEventListener('click', function(e){
+    if(e.target.closest('[data-wt-reveal]')){ revealWriteAnswer(kind); return; }
+    if(e.target.closest('[data-wt-restart]')){ startWriteTest(kind); return; }
+    if(e.target.closest('[data-wt-quit]')){
+      endWriteTest(kind);
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      t.bar.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'start' });
+      return;
+    }
+    if(e.target.closest('[data-wt-next]') && t.questions){
+      if(t.idx + 1 < t.questions.length){
+        t.idx++;
+        renderWriteQuestion(kind);
+        scrollWriteTestIntoView(kind);
+      } else {
+        renderWriteResult(kind);
+      }
+    }
+  });
+});
 
 /* ---- 復習テスト（開くたび・押すたびにランダムな5問） ---- */
 var quiz = null;
