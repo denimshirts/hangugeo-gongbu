@@ -144,7 +144,7 @@ canvas.pad{display:block;width:100%;height:210px;background:var(--surface);borde
 .pad-wrap{position:relative}
 canvas.pad.grammar-pad{height:196px}
 .pad-listen{position:absolute;top:8px;right:8px;z-index:2;display:flex;flex-direction:column;gap:6px}
-.pad-listen button{border:1.5px solid var(--line);background:color-mix(in srgb,var(--surface) 90%, transparent);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800;min-height:40px;box-shadow:0 2px 8px rgb(0 0 0/.12);backdrop-filter:blur(3px)}
+.pad-listen button{border:1.5px solid var(--line);background:color-mix(in srgb,var(--surface) 96%, transparent);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800;min-height:40px;box-shadow:0 2px 8px rgb(0 0 0/.12)}
 .pad-listen button.listen-polite{color:var(--teal);border-color:color-mix(in srgb,var(--teal) 55%, transparent)}
 .pad-listen button.listen-casual{color:var(--pink);border-color:color-mix(in srgb,var(--pink) 55%, transparent)}
 .pad-listen button:active{transform:scale(.96)}
@@ -859,9 +859,10 @@ function vocabKey(cat, word){ return cat + ':' + word; }
 
 /* ---- メモの保存（このブラウザに自動保存。録音は保存しない） ---- */
 var MEMO_STORE_KEY = 'hangugeo-gongbu:memo-v1';
-var memoSaveTimer = null;
+var memoSaveTimer = null, memoSavePendingSince = 0, memoStatusEls = null;
 function setMemoSaveStatus(msg, isError){
-  document.querySelectorAll('.memo-save-status').forEach(function(el){
+  if(!memoStatusEls) memoStatusEls = document.querySelectorAll('.memo-save-status');
+  memoStatusEls.forEach(function(el){
     el.textContent = msg;
     el.style.color = isError ? 'var(--accent)' : 'var(--teal)';
   });
@@ -894,6 +895,7 @@ function loadMemos(){
 }
 function saveMemos(){
   if(memoSaveTimer){ clearTimeout(memoSaveTimer); memoSaveTimer = null; }
+  memoSavePendingSince = 0;
   try{
     window.localStorage.setItem(MEMO_STORE_KEY, JSON.stringify({ v:1, strokes:vocabStrokes, texts:vocabTexts }));
     setMemoSaveStatus('メモを保存しました', false);
@@ -901,9 +903,16 @@ function saveMemos(){
     setMemoSaveStatus('メモを保存できませんでした。ブラウザの保存容量や設定をご確認ください。', true);
   }
 }
+/* 保存はメモ全体を書き出すため、一画ごとにすぐ保存すると書いている
+   途中で画面が止まったように感じられる。手が止まってから一度だけ
+   保存し、書き続けても4秒を超えないようにする。画面を閉じたり
+   隠したりしたときは、下の pagehide / visibilitychange で即保存する。 */
 function scheduleSaveMemos(){
+  var now = Date.now();
+  if(!memoSavePendingSince) memoSavePendingSince = now;
   if(memoSaveTimer) clearTimeout(memoSaveTimer);
-  memoSaveTimer = setTimeout(saveMemos, 400);
+  var delay = Math.min(800, Math.max(0, memoSavePendingSince + 4000 - now));
+  memoSaveTimer = setTimeout(saveMemos, delay);
 }
 window.addEventListener('pagehide', function(){ if(memoSaveTimer) saveMemos(); });
 document.addEventListener('visibilitychange', function(){
@@ -911,10 +920,12 @@ document.addEventListener('visibilitychange', function(){
 });
 loadMemos();
 
+var vocabShownCount = 0;
 function updateVocabStat(shown){
+  if(typeof shown === 'number') vocabShownCount = shown;
   var memoCount = Object.keys(vocabStrokes).filter(function(k){ return k.indexOf('grammar:') !== 0 && vocabStrokes[k] && vocabStrokes[k].length; }).length
     + Object.keys(vocabTexts).filter(function(k){ return vocabTexts[k]; }).length;
-  document.getElementById('vocabStat').textContent = shown + '語を表示中 ／ メモ ' + memoCount + '件';
+  document.getElementById('vocabStat').textContent = vocabShownCount + '語を表示中 ／ メモ ' + memoCount + '件';
 }
 /* ペン欄（単語メモ・文法の書き取り欄で共用）。
    文法は例文ごとに欄があるため、画面に近づいた欄から初期化して
@@ -934,39 +945,52 @@ function unobservePads(container){
 function setupPad(canvas, key){
   var W = Number(canvas.getAttribute('data-w')) || 900;
   var H = Number(canvas.getAttribute('data-h')) || 420;
-  var ctx = null, initialized = false;
+  var ctx = null, initialized = false, inkColor = '#191c26';
   var mode = 'pen', width = 4, activePointer = null, currentStroke = null, lastX = 0, lastY = 0;
-  function penColor(){ return (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? '#f1f2f7' : '#191c26'; }
+  var rectLeft = 0, rectTop = 0, scaleX = 1, scaleY = 1;
   function drawSegment(strokeMode, strokeWidth, x1, y1, x2, y2){
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     if(strokeMode === 'eraser'){ ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 34; }
-    else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = penColor(); ctx.lineWidth = strokeWidth; }
+    else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = inkColor; ctx.lineWidth = strokeWidth; }
     ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2 === x1 ? x2 + 0.1 : x2, y2 === y1 ? y2 + 0.1 : y2); ctx.stroke();
   }
   function initPad(){
     if(initialized) return;
     initialized = true;
     canvas.width = W; canvas.height = H;
-    ctx = canvas.getContext('2d');
-    /* 保存済みのペンメモを描き直す */
+    ctx = canvas.getContext('2d', { desynchronized:true });
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    inkColor = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? '#f1f2f7' : '#191c26';
+    /* 保存済みのペンメモを描き直す（一画をひとつのパスで描く） */
     (vocabStrokes[key] || []).forEach(function(s){
-      if(s.p.length === 1){ drawSegment(s.m, s.w, s.p[0][0], s.p[0][1], s.p[0][0], s.p[0][1]); return; }
-      for(var i = 1; i < s.p.length; i++){
-        drawSegment(s.m, s.w, s.p[i-1][0], s.p[i-1][1], s.p[i][0], s.p[i][1]);
-      }
+      if(s.m === 'eraser'){ ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 34; }
+      else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = inkColor; ctx.lineWidth = s.w; }
+      ctx.beginPath();
+      ctx.moveTo(s.p[0][0], s.p[0][1]);
+      if(s.p.length === 1) ctx.lineTo(s.p[0][0] + 0.1, s.p[0][1] + 0.1);
+      else for(var i = 1; i < s.p.length; i++) ctx.lineTo(s.p[i][0], s.p[i][1]);
+      ctx.stroke();
     });
     ctx.globalCompositeOperation = 'source-over';
   }
   canvas._padInit = initPad;
-  function pos(e){ var rc = canvas.getBoundingClientRect(); return [(e.clientX-rc.left)*W/rc.width, (e.clientY-rc.top)*H/rc.height]; }
-  function roundPt(p){ return [Math.round(p[0]*10)/10, Math.round(p[1]*10)/10]; }
+  /* 欄の位置は一画の間変わらないので、書き始めに一度だけ測って使い回す。
+     動くたびに測り直すとレイアウト計算が走って線が遅れる。 */
+  function refreshRect(){
+    var rc = canvas.getBoundingClientRect();
+    rectLeft = rc.left; rectTop = rc.top;
+    scaleX = rc.width ? W / rc.width : 1;
+    scaleY = rc.height ? H / rc.height : 1;
+  }
+  function pos(e){ return [(e.clientX - rectLeft) * scaleX, (e.clientY - rectTop) * scaleY]; }
+  function roundPt(p){ return [Math.round(p[0]), Math.round(p[1])]; }
   function afterChange(){
-    saveMemos();
-    if(key.indexOf('grammar:') !== 0) updateVocabStat(document.querySelectorAll('.vocab-card').length);
+    scheduleSaveMemos();
+    if(key.indexOf('grammar:') !== 0) updateVocabStat();
   }
   canvas.addEventListener('pointerdown', function(e){
     if(activePointer !== null) return;
     e.preventDefault(); initPad(); activePointer = e.pointerId;
+    refreshRect();
     var p = pos(e); lastX = p[0]; lastY = p[1];
     currentStroke = { m:mode, w:(mode === 'eraser' ? 34 : width), p:[roundPt(p)] };
     drawSegment(mode, width, p[0], p[1], p[0], p[1]);
@@ -974,11 +998,18 @@ function setupPad(canvas, key){
   });
   canvas.addEventListener('pointermove', function(e){
     if(activePointer !== e.pointerId || !currentStroke) return;
-    e.preventDefault(); var p = pos(e);
-    if(Math.abs(p[0]-lastX) < 1.5 && Math.abs(p[1]-lastY) < 1.5) return;
-    drawSegment(currentStroke.m, currentStroke.w, lastX, lastY, p[0], p[1]);
-    currentStroke.p.push(roundPt(p));
-    lastX = p[0]; lastY = p[1];
+    e.preventDefault();
+    /* ブラウザがまとめた中間の点も拾うと、線が指に遅れずついてくる */
+    var events = (e.getCoalescedEvents ? e.getCoalescedEvents() : null);
+    if(!events || !events.length) events = [e];
+    for(var i = 0; i < events.length; i++){
+      var p = pos(events[i]);
+      var dx = p[0] - lastX, dy = p[1] - lastY;
+      if(dx*dx + dy*dy < 9) continue;
+      drawSegment(currentStroke.m, currentStroke.w, lastX, lastY, p[0], p[1]);
+      currentStroke.p.push(roundPt(p));
+      lastX = p[0]; lastY = p[1];
+    }
   });
   function end(e){
     if(activePointer !== e.pointerId) return;
@@ -1038,7 +1069,7 @@ function renderVocab(items){
       var key = input.getAttribute('data-text-key');
       if(input.value) vocabTexts[key] = input.value; else delete vocabTexts[key];
       scheduleSaveMemos();
-      updateVocabStat(document.querySelectorAll('.vocab-card').length);
+      updateVocabStat();
     });
     input.addEventListener('blur', function(){ if(memoSaveTimer) saveMemos(); });
   });
@@ -1290,6 +1321,7 @@ document.getElementById('quizArea').addEventListener('click', function(e){
 
 /* ---- 科目・ステップ切替 ---- */
 function showView(name){
+  if(memoSaveTimer) saveMemos(); /* 科目を切り替えるタイミングで未保存のメモを確定する */
   document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('show'); });
   document.getElementById('view-'+name).classList.add('show');
   if(name === 'review') startReview(); /* 復習を押すたびにランダムな新しい5問 */
