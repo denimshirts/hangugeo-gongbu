@@ -1,0 +1,1312 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>한국어 공부 — ハングル入門</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5fa; --surface:#ffffff; --surface2:#eef1f8; --ink:#191c26; --muted:#5c6373;
+  --line:#dde2ee; --accent:#e0523d; --accent-ink:#fff; --teal:#0b7a6e; --indigo:#3a5bd9;
+  --violet:#6d4fc2; --amber:#b97a0e; --pink:#c2437e; --radius:18px;
+  --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#10121a; --surface:#1a1d29; --surface2:#222636; --ink:#f1f2f7; --muted:#a6abc0; --line:#2e3348; --accent:#ff7a66; --teal:#2ec4b0; --indigo:#7d9bff; --violet:#b39dff; --amber:#ffb84d; --pink:#ff8fbf; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans JP","Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.kr{font-family:"Noto Sans KR","Noto Sans JP",sans-serif}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+a{min-height:32px;display:inline-flex;align-items:center}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 64px}
+.hero{padding:28px 0 8px}
+.hero .big{font-size:clamp(44px,11vw,84px);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0}
+.hero .big span{color:var(--accent)}
+.hero p.lead{font-size:17px;color:var(--muted);max-width:640px;margin:14px 0 0}
+.heroChars{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.heroChars span{font-family:"Noto Sans KR",sans-serif;font-weight:900;font-size:22px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:6px 12px}
+.note{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14px;color:var(--muted);margin-top:18px}
+.note strong{color:var(--ink)}
+h2.sec{font-size:24px;font-weight:900;margin:40px 0 6px;letter-spacing:-.01em}
+h2.sec .kr{color:var(--accent)}
+p.secsub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.subjects{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+@media(max-width:760px){.subjects{grid-template-columns:repeat(2,1fr)}.subj{padding:16px}.subj .kr-big{font-size:28px}}
+.subj{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:20px;transition:border-color .15s,transform .15s}
+.subj:hover{border-color:var(--accent)}
+.subj.active{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%, transparent)}
+.subj .kr-big{font-family:"Noto Sans KR",sans-serif;font-size:34px;font-weight:900;line-height:1.1}
+.subj .jp{font-weight:700;font-size:15px;margin-top:4px}
+.subj .desc{font-size:13.5px;color:var(--muted);margin-top:6px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin-top:10px;background:var(--surface2);color:var(--muted)}
+.badge.on{background:var(--accent);color:var(--accent-ink)}
+.view{display:none}.view.show{display:block}
+.stepnav{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 10px}
+.stepnav button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;min-height:44px}
+.stepnav button.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.step{display:none}.step.show{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.step.show{animation:none}html{scroll-behavior:auto}}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.card h3{margin:0 0 6px;font-size:19px;font-weight:900}
+.card h3 .kr{font-size:20px}
+.card p{margin:6px 0;font-size:15px}
+.card p.small, .small{font-size:13.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
+@media(max-width:480px){.grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}}
+.tile{background:var(--surface2);border:1.5px solid transparent;border-radius:16px;padding:12px 6px 10px;text-align:center;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px;min-height:96px;justify-content:center}
+.tile:active{transform:scale(.97)}
+.tile.playing{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%, var(--surface2))}
+.tile .g{font-family:"Noto Sans KR",sans-serif;font-size:34px;font-weight:900;line-height:1.1}
+.tile .g.sm{font-size:26px}
+.tile .pron{font-size:13px;font-weight:700;color:var(--teal)}
+.tile .hint{font-size:11.5px;color:var(--muted);line-height:1.4}
+.tile .spk{width:18px;height:18px;opacity:.55;margin-top:2px}
+.pairrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.pair{flex:1 1 140px;background:var(--surface2);border-radius:14px;padding:12px;text-align:center;border:1.5px solid transparent;color:var(--ink)}
+.pair .w{font-family:"Noto Sans KR",sans-serif;font-size:28px;font-weight:900}
+.pair .m{font-size:13px;color:var(--muted)}
+.pair .tag{font-size:12px;font-weight:900}
+.tip{border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14.5px;background:color-mix(in srgb,var(--teal) 10%, var(--surface));border:1.5px solid color-mix(in srgb,var(--teal) 35%, transparent)}
+.tip b{color:var(--teal)}
+.warn{background:color-mix(in srgb,var(--amber) 10%, var(--surface));border-color:color-mix(in srgb,var(--amber) 40%, transparent)}
+.warn b{color:var(--amber)}
+table.mini{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5px}
+table.mini th,table.mini td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.mini th{font-size:13px;color:var(--muted)}
+table.mini .kr{font-weight:900;font-size:17px}
+.wordgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.word{background:var(--surface2);border:1.5px solid transparent;border-radius:14px;padding:14px;text-align:left;color:var(--ink);width:100%}
+.word .w{font-family:"Noto Sans KR",sans-serif;font-size:24px;font-weight:900;display:block}
+.word .m{font-size:13.5px;color:var(--muted);display:block;margin-top:2px}
+.word .br{font-size:12px;color:var(--teal);font-weight:700;display:block;margin-top:4px}
+.btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.special-head{background:linear-gradient(135deg,color-mix(in srgb,var(--violet) 16%, var(--surface)),var(--surface));border:1.5px solid color-mix(in srgb,var(--violet) 40%, var(--line));border-radius:20px;padding:20px;margin-bottom:16px}
+.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--violet);color:#fff;font-weight:900;align-items:center;justify-content:center;font-size:15px;margin-right:8px;flex:none}
+.spec h3{display:flex;align-items:flex-start;font-size:18px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.controls .lbl{font-size:13px;color:var(--muted);font-weight:700}
+.voice-notice{border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14.5px;background:color-mix(in srgb,var(--amber) 10%, var(--surface));border:1.5px solid color-mix(in srgb,var(--amber) 40%, transparent)}
+.voice-notice b{color:var(--amber)}
+.voice-notice[hidden]{display:none}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:none;background:var(--surface);color:var(--ink);padding:8px 16px;font-weight:700;font-size:14px;min-height:44px}
+.seg button.sel{background:var(--ink);color:var(--bg)}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 8px}
+.empty{text-align:center;padding:48px 20px}
+.empty .kr{font-size:40px;font-weight:900}
+.catnav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 10px}
+.catnav button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;min-height:44px}
+.catnav button.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 16px}
+.search{flex:1 1 240px;min-height:48px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);padding:10px 18px;font:inherit;font-size:16px}
+.search:focus{outline:3px solid color-mix(in srgb,var(--accent) 25%, transparent);border-color:var(--accent)}
+.statline{font-size:13.5px;color:var(--muted);font-weight:700}
+.vocab-list{display:grid;gap:16px}
+.vocab-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.95fr);gap:22px}
+@media(max-width:760px){.vocab-card{grid-template-columns:1fr;padding:17px}}
+.vocab-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.vocab-word{font-family:"Noto Sans KR",sans-serif;font-size:38px;font-weight:900;line-height:1.2}
+.vocab-no{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap;padding-top:8px}
+.vocab-mean{font-size:18px;font-weight:700;margin-top:4px}
+.vocab-ex{margin-top:16px;background:var(--surface2);border-radius:14px;padding:14px 16px}
+.vocab-ex .kr{font-size:19px;font-weight:700;line-height:1.55}
+.vocab-ex .jp{font-size:14px;color:var(--muted);margin-top:3px}
+.hide-meanings .vocab-mean,.hide-meanings .vocab-ex .jp{filter:blur(7px);user-select:none}
+.memo h3{font-size:15px;margin:0 0 8px}
+.memo-tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.memo-tools button{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700;min-height:40px}
+.memo-tools button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+canvas.pad{display:block;width:100%;height:210px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;touch-action:none;cursor:crosshair;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 35px}
+.memo input[type="text"]{width:100%;margin-top:8px;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
+.grammar-list{display:grid;gap:16px}
+.grammar-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px}
+.grammar-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.grammar-form{font-family:"Noto Sans KR",sans-serif;font-size:29px;font-weight:900;color:var(--accent)}
+.grammar-title{font-size:18px;font-weight:900}
+.unit-tag{margin-left:auto;background:var(--surface2);color:var(--muted);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700}
+.grammar-card p{margin:8px 0;font-size:15px}
+.rule{background:color-mix(in srgb,var(--indigo) 9%, var(--surface));border:1.5px solid color-mix(in srgb,var(--indigo) 32%, transparent);border-radius:14px;padding:12px 15px;margin-top:12px;font-size:14.5px}
+.rule b{color:var(--indigo)}
+.grammar-examples{margin-top:14px;border-top:1px solid var(--line)}
+.grammar-ex{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.95fr);gap:20px;align-items:start}
+.grammar-ex:last-child{border-bottom:none}
+@media(max-width:760px){.grammar-ex{grid-template-columns:1fr;gap:14px}}
+.ex-main{min-width:0}
+.ex-pad{min-width:0}
+.pad-wrap{position:relative}
+canvas.pad.grammar-pad{height:196px}
+.pad-listen{position:absolute;top:8px;right:8px;z-index:2;display:flex;flex-direction:column;gap:6px}
+.pad-listen button{border:1.5px solid var(--line);background:color-mix(in srgb,var(--surface) 90%, transparent);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800;min-height:40px;box-shadow:0 2px 8px rgb(0 0 0/.12);backdrop-filter:blur(3px)}
+.pad-listen button.listen-polite{color:var(--teal);border-color:color-mix(in srgb,var(--teal) 55%, transparent)}
+.pad-listen button.listen-casual{color:var(--pink);border-color:color-mix(in srgb,var(--pink) 55%, transparent)}
+.pad-listen button:active{transform:scale(.96)}
+.ex-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ex-line+.ex-line{margin-top:7px}
+.ex-line .kr{font-size:19px;font-weight:700;flex:1 1 auto;min-width:0}
+.ex-line.banmal .kr{color:color-mix(in srgb,var(--pink) 82%, var(--ink))}
+.speech-tag{flex:none;font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px}
+.speech-tag.polite{background:color-mix(in srgb,var(--teal) 14%, var(--surface));color:var(--teal);border:1.5px solid color-mix(in srgb,var(--teal) 40%, transparent)}
+.speech-tag.casual{background:color-mix(in srgb,var(--pink) 12%, var(--surface));color:var(--pink);border:1.5px solid color-mix(in srgb,var(--pink) 42%, transparent)}
+.grammar-ex .jp{font-size:14px;color:var(--muted);margin-top:7px}
+@media(max-width:520px){.unit-tag{margin-left:0}}
+
+.recorder{margin-top:14px;background:color-mix(in srgb,var(--pink) 7%, var(--surface));border:1.5px solid color-mix(in srgb,var(--pink) 32%, transparent);border-radius:14px;padding:12px 14px}
+.rec-label{display:block;font-size:13px;font-weight:900;color:var(--pink);margin-bottom:8px}
+.rec-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rec-row .btn{display:inline-flex;align-items:center;gap:8px}
+.rec-row [hidden]{display:none!important}
+.rec-dot{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:none}
+.recorder.recording{border-color:var(--accent)}
+.recorder.recording .rec-dot{animation:recpulse 1s ease-in-out infinite}
+@keyframes recpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+@media (prefers-reduced-motion: reduce){.recorder.recording .rec-dot{animation:none}}
+.rec-status{font-size:13px;color:var(--muted);font-weight:700}
+.rec-status.err{color:var(--accent)}
+.grammar-ex .recorder{margin-top:10px}
+.spec-sample{margin-top:16px;border-top:1.5px dashed var(--line);padding-top:14px}
+.sample-label{display:block;font-size:13px;font-weight:900;color:var(--violet);margin-bottom:8px}
+.sample-row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.sample-w{font-family:"Noto Sans KR",sans-serif;font-size:34px;font-weight:900;line-height:1.2}
+.sample-info{flex:1 1 200px;min-width:0}
+.sample-mean{display:block;font-size:16px;font-weight:700}
+.sample-point{display:block;font-size:13.5px;color:var(--muted)}
+.spec-sample .recorder{margin-top:12px}
+.spec-sample-item{margin-top:14px}
+.spec-sample-item:first-of-type{margin-top:0}
+.spec-sample-item+.spec-sample-item{border-top:1px solid var(--line);padding-top:14px}
+.sample-tag{display:inline-block;font-size:12px;font-weight:900;color:var(--violet);background:color-mix(in srgb,var(--violet) 12%, var(--surface));border:1.5px solid color-mix(in srgb,var(--violet) 38%, transparent);border-radius:999px;padding:2px 11px;margin-bottom:6px}
+.quiz-note{font-size:13px;color:var(--muted);margin:0 0 16px}
+.quiz-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px}
+.quiz-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14px;font-weight:800}
+.quiz-kind{color:var(--violet)}
+.quiz-progress{height:8px;border-radius:999px;background:var(--surface2);margin:12px 0 20px;overflow:hidden}
+.quiz-progress span{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .25s ease}
+@media (prefers-reduced-motion: reduce){.quiz-progress span{transition:none}}
+.quiz-label{font-size:15px;font-weight:700;color:var(--muted);margin:0}
+.quiz-prompt{font-size:clamp(28px,7vw,40px);font-weight:900;line-height:1.35;margin:8px 0 4px;overflow-wrap:anywhere}
+.quiz-prompt.jp{font-size:clamp(22px,5.5vw,30px)}
+.quiz-listen{margin:8px 0 4px}
+.quiz-choices{display:grid;gap:10px;margin-top:18px}
+.choice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface2);border:2px solid transparent;border-radius:14px;padding:14px 16px;color:var(--ink);font-size:17px;font-weight:700;min-height:56px;overflow-wrap:anywhere}
+.choice .mark{flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:900}
+.choice:not(:disabled):hover{border-color:var(--accent)}
+.choice:disabled{cursor:default;opacity:1}
+.choice.correct{background:color-mix(in srgb,var(--teal) 16%, var(--surface));border-color:var(--teal);color:var(--ink)}
+.choice.correct .mark{background:var(--teal);border-color:var(--teal);color:#fff}
+.choice.wrong{background:color-mix(in srgb,var(--accent) 14%, var(--surface));border-color:var(--accent);color:var(--ink)}
+.choice.wrong .mark{background:var(--accent);border-color:var(--accent);color:#fff}
+.choice.dim{opacity:.55}
+.quiz-feedback{margin-top:18px;border-radius:14px;padding:14px 16px;font-size:15px;background:var(--surface2)}
+.quiz-feedback[hidden]{display:none}
+.quiz-feedback .verdict{font-size:18px;font-weight:900;margin:0 0 4px}
+.quiz-feedback.ok .verdict{color:var(--teal)}
+.quiz-feedback.ng .verdict{color:var(--accent)}
+.quiz-feedback p{margin:4px 0}
+.quiz-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.quiz-actions .btn{padding:12px 22px;font-size:15px}
+.quiz-score{font-size:clamp(40px,10vw,60px);font-weight:900;line-height:1.15;margin:10px 0 4px}
+.quiz-score span{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p style="margin:0 0 8px;font-weight:700;color:var(--teal);font-size:14px">日本語話者のための韓国語入門</p>
+    <p style="margin:0 0 6px;font-weight:700;color:var(--pink);font-size:13.5px">めぐみを愛する <span class="kr">성수오빠</span>が作った めぐみのための</p>
+    <h1 class="big kr">한국어 <span>공부</span></h1>
+    <p class="lead">完全初心者向け。ハングルを読む練習から、TOPIK I（1〜2級）レベルの単語と文法まで進めます。文字や例文をタップすると韓国語の音声が流れます。声に出して一緒に読んでみてください。</p>
+    <div class="heroChars" aria-hidden="true"><span>가</span><span>나</span><span>다</span><span>한</span><span>국</span><span>어</span><span>사</span><span>랑</span></div>
+    <div class="controls">
+      <span class="lbl">音声の速さ</span>
+      <div class="seg" role="group" aria-label="音声の速さ">
+        <button id="spdSlow" type="button">ゆっくり</button>
+        <button id="spdNorm" type="button" class="sel">ふつう</button>
+      </div>
+      <span class="small">※ 端末に入っている韓国語音声の中で、いちばん高品質なものを自動で選んで再生します。音が出ない場合は音量とマナーモードをご確認ください。</span>
+      <span class="small" id="voiceStatus" role="status" aria-live="polite" style="font-weight:700;color:var(--teal)"></span>
+      <span class="small">※ 単語カード・文法の例文・発音特別コーナーのサンプル単語では、自分の声を録音して聞き比べることもできます（録音はこの画面を開いている間だけ残ります）。</span>
+    </div>
+    <div class="voice-notice" id="voiceNotice" hidden></div>
+  </header>
+
+  <h2 class="sec">科目を選ぶ <span class="kr">과목 선택</span></h2>
+  <p class="secsub">日本語の勉強アプリと同じように、科目ごとに分かれています。初めての方は「ハングル」から、読めるようになったら「単語」と「文法」へ進んでください。覚えたかどうかは「復習テスト」で確認できます。</p>
+  <div class="subjects">
+    <button class="subj active" type="button" data-subj="hangul">
+      <span class="kr-big kr">한글</span>
+      <span class="jp" style="display:block">ハングル（文字と読み方）</span>
+      <span class="desc" style="display:block">母音・子音・パッチム・単語まで、読む練習を段階ごとに。</span>
+      <span class="badge on">学習できます</span>
+    </button>
+    <button class="subj" type="button" data-subj="word">
+      <span class="kr-big kr">단어</span>
+      <span class="jp" style="display:block">単語（たんご）</span>
+      <span class="desc" style="display:block">TOPIK I（1〜2級）レベルの基本単語160語。単語ごとにペンで書けるメモ欄付き。</span>
+      <span class="badge on">学習できます</span>
+    </button>
+    <button class="subj" type="button" data-subj="grammar">
+      <span class="kr-big kr">문법</span>
+      <span class="jp" style="display:block">文法（ぶんぽう）</span>
+      <span class="desc" style="display:block">TOPIK I（1〜2級）レベルの初級文法24項目。例文ごとにペンで書ける欄付き。</span>
+      <span class="badge on">学習できます</span>
+    </button>
+    <button class="subj" type="button" data-subj="review">
+      <span class="kr-big kr">복습</span>
+      <span class="jp" style="display:block">復習テスト</span>
+      <span class="desc" style="display:block">単語と文法からランダムに5問。押すたびに問題が変わります。</span>
+      <span class="badge on">テストできます</span>
+    </button>
+  </div>
+
+  <!-- ===== ハングル ===== -->
+  <section id="view-hangul" class="view show">
+    <h2 class="sec">ハングルを読む練習 <span class="kr">한글 읽기 연습</span></h2>
+    <p class="secsub">ステップ1から順番に進めるのがおすすめです。最後に、日本人が特につまずきやすい発音だけを集めた特別コーナーがあります。</p>
+    <nav class="stepnav" aria-label="ステップ">
+      <button type="button" data-step="1" class="active">1 母音</button>
+      <button type="button" data-step="2">2 子音</button>
+      <button type="button" data-step="3">3 パッチム</button>
+      <button type="button" data-step="4">4 単語</button>
+      <button type="button" data-step="5">★ 苦手な発音</button>
+    </nav>
+
+    <!-- STEP 1 母音 -->
+    <div class="step show" data-panel="1">
+      <div class="card">
+        <h3>ステップ1｜基本母音 10個 <span class="kr">기본 모음</span></h3>
+        <p>ハングルは「子音＋母音」で1文字を作ります。まずは母音から。ひらがなの「あ行」を覚える感覚で大丈夫です。タップすると、その母音の音（子音なしの形）が聞けます。</p>
+        <div class="grid" id="vowelBasic"></div>
+        <div class="tip"><b>コツ：</b> ㅏ・ㅓ・ㅗ・ㅜ は日本語のア・オ・オ・ウに似ていますが、まったく同じではありません。特に <span class="kr">ㅓ</span> と <span class="kr">ㅗ</span> の違いは特別コーナーで詳しく練習します。</div>
+      </div>
+      <div class="card">
+        <h3>二重母音 11個 <span class="kr">이중 모음</span></h3>
+        <p>基本母音が組み合わさった母音です。「や行・わ行」のような音や、<span class="kr">ㅐ</span>（エに近い音）などが含まれます。</p>
+        <div class="grid" id="vowelDouble"></div>
+        <div class="tip"><b>安心ポイント：</b> <span class="kr">ㅐ</span> と <span class="kr">ㅔ</span> は、現代の韓国ではほとんどの人がほぼ同じ音で発音します。聞き分けられなくても心配いりません（詳しくは特別コーナー⑧）。</div>
+      </div>
+    </div>
+
+    <!-- STEP 2 子音 -->
+    <div class="step" data-panel="2">
+      <div class="card">
+        <h3>ステップ2｜基本子音 14個 <span class="kr">기본 자음</span></h3>
+        <p>子音だけでは発音できないので、母音 <span class="kr">ㅏ</span> と組み合わせた形（<span class="kr">가・나・다</span>…）で音を確認します。タップして聞いてみてください。</p>
+        <div class="grid" id="consBasic"></div>
+        <div class="tip"><b>注意：</b> <span class="kr">ㅇ</span> は文字の最初では音がありません（母音だけの音になります）。文字の最後（パッチム）では「ン（ng）」の音になります。</div>
+      </div>
+      <div class="card">
+        <h3>濃音（テンション音）5個 <span class="kr">된소리</span></h3>
+        <p>日本語にない、韓国語らしい音です。喉に力を入れて、息を出さずに「詰まらせる」ように発音します。日本人の多くが一番苦手とする音なので、特別コーナー①でもじっくり扱います。</p>
+        <div class="grid" id="consTense"></div>
+      </div>
+    </div>
+
+    <!-- STEP 3 パッチム -->
+    <div class="step" data-panel="3">
+      <div class="card">
+        <h3>ステップ3｜パッチムとは <span class="kr">받침</span></h3>
+        <p>文字の下につく子音を「パッチム」と言います。日本語にはない仕組みで、音を伸ばさず、口を閉じて「止める」のがポイントです。たとえば <span class="kr">밥</span> は「バプ」ではなく、プと言い切らずに唇を閉じて止めます。</p>
+        <p>パッチムの音は、種類が多くても実際の発音は<strong>7つ</strong>だけにまとまります。まずはこの7つを覚えましょう。</p>
+        <table class="mini">
+          <thead><tr><th>代表音</th><th>当てはまるパッチム</th><th>例</th><th>口の動き</th></tr></thead>
+          <tbody id="batchimTable"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>パッチムのある文字を読む</h3>
+        <p>タップして音を聞き、最後の音を「伸ばさず止める」ことを意識して真似してみてください。</p>
+        <div class="grid" id="batchimWords"></div>
+        <div class="tip warn"><b>よくある間違い：</b> 日本語の感覚で最後に母音を足してしまうこと（<span class="kr">밥</span>→「バプ」、<span class="kr">책</span>→「チェク」）。パッチムは新しい音を出すのではなく、口を閉じて音を止める動作です。</div>
+      </div>
+    </div>
+
+    <!-- STEP 4 単語 -->
+    <div class="step" data-panel="4">
+      <div class="card">
+        <h3>ステップ4｜単語を読む <span class="kr">단어 읽기</span></h3>
+        <p>ここまで習った文字だけで読める、やさしい単語です。まず自分で読んでから、タップして答え合わせをしましょう。</p>
+        <div class="wordgrid" id="wordGrid"></div>
+      </div>
+    </div>
+
+    <!-- 特別コーナー -->
+    <div class="step" data-panel="5">
+      <div class="special-head">
+        <h3 style="margin:0 0 6px;font-size:20px;font-weight:900">特別コーナー｜日本人が間違えやすい発音 <span class="kr">헷갈리는 발음</span></h3>
+        <p style="margin:0;font-size:15px">日本語にない音や、日本語と似て非なる音だけを集めました。どれも「聞く」ボタン付きです。違いを聞いて、口の形を真似るのが一番の近道です。各テーマの最後には、聞き分けたい音ごとにサンプル単語があります。たとえば平音・激音・濃音なら3つ、ㅓとㅗなら2つです。お手本を聞いて、自分の声を録音して聞き比べてみてください。</p>
+      </div>
+      <div id="specList"></div>
+    </div>
+  </section>
+
+  <!-- ===== 単語 ===== -->
+  <section id="view-word" class="view">
+    <h2 class="sec">単語 <span class="kr">단어</span></h2>
+    <p class="secsub">TOPIK I（1〜2級）レベルの基本単語160語を、8つのテーマに分けました。各単語の右側（スマートフォンでは下）にあるメモ欄に、ペンや指で自由に書けます。例文も一緒に声に出して読んでみてください。</p>
+    <nav class="catnav" id="vocabNav" aria-label="単語のテーマ"></nav>
+    <div class="toolbar">
+      <input class="search" id="vocabSearch" type="search" placeholder="単語を検索（韓国語・日本語）" aria-label="単語を検索">
+      <button class="btn" id="toggleMeanings" type="button">意味を隠す</button>
+      <span class="statline" id="vocabStat"></span>
+    </div>
+    <p class="small" style="margin:-6px 0 16px">ペンメモと文字メモは、このブラウザに自動で保存され、画面を閉じて開き直しても残ります。録音した声は、この画面を開いている間だけ残ります。録音ボタンを押すと、ブラウザがマイクの許可を求めます。 <span id="memoSaveStatus" class="memo-save-status" role="status" aria-live="polite" style="font-weight:700;color:var(--teal)"></span></p>
+    <div class="vocab-list" id="vocabList"></div>
+  </section>
+
+  <!-- ===== 文法 ===== -->
+  <section id="view-grammar" class="view">
+    <h2 class="sec">文法 <span class="kr">문법</span></h2>
+    <p class="secsub">TOPIK I（1〜2級）レベルの初級文法24項目です。「意味 → 作り方 → 例文」の順に確認し、例文の音声を聞いて真似してみてください。例文は、誰にでも使える<strong>丁寧な言い方</strong>と、親しい友だち同士で使う<strong>タメ口</strong>の両方を載せています。タメ口は助詞を落としたり言葉を縮めたりした、実際の会話らしい言い方です。目上の人や初対面の人には使わないでください。例文の横（スマートフォンでは下）には、ペンや指で書ける欄があります。「聞く」ボタンはその欄の中に入っているので、聞きながら書いて練習できます。書いた内容はこのブラウザに自動で保存され、画面を閉じて開き直しても残ります。 <span class="memo-save-status" role="status" aria-live="polite" style="font-weight:700;color:var(--teal)"></span></p>
+    <nav class="catnav" id="grammarNav" aria-label="文法の単元"></nav>
+    <div class="grammar-list" id="grammarList"></div>
+  </section>
+
+  <!-- ===== 復習テスト ===== -->
+  <section id="view-review" class="view">
+    <h2 class="sec">復習テスト <span class="kr">복습 테스트</span></h2>
+    <p class="secsub">単語と文法の中から5問出題します。選択肢をタップすると、すぐに正解かどうかが分かります。</p>
+    <p class="quiz-note">※「復習」を開くたび、「新しい5問」を押すたびに、問題はランダムに変わります。</p>
+    <div id="quizArea"></div>
+  </section>
+
+  <footer>한국어 공부 — ハングル・単語・文法・復習テスト ／ 文字や例文をタップすると音声が再生されます</footer>
+</div>
+
+<script>
+var rate = 1.0;
+
+/* ---- 端末の韓国語音声から、いちばん高品質なものを選ぶ ----
+   優先順位: Premium > 拡張(Enhanced) > Natural/Neural > Siri > Google > Microsoft Online
+   > 名前のある標準音声 > その他の韓国語音声。コンパクト音声は最後の手段。 */
+function voiceHay(v){ return ((v.name||'')+' '+(v.voiceURI||'')).toLowerCase(); }
+function voiceScore(v){
+  var hay = voiceHay(v);
+  var lang = (v.lang||'').toLowerCase().replace('_','-');
+  var tier = 0;
+  if(/premium|プレミアム/.test(hay)) tier = Math.max(tier,1000);
+  if(/enhanced|拡張/.test(hay)) tier = Math.max(tier,900);
+  if(/natural|neural/.test(hay)) tier = Math.max(tier,850);
+  if(/siri/.test(hay)) tier = Math.max(tier,820);
+  if(/google/.test(hay)) tier = Math.max(tier,700);
+  if(/microsoft/.test(hay) && /online/.test(hay)) tier = Math.max(tier,680);
+  var s = tier;
+  if(/yuna|유나|heami|injoon|in-joon|sunhi|sun-hi/.test(hay)) s += 120;
+  if(lang==='ko-kr') s += 30; else if(lang.indexOf('ko')===0) s += 10;
+  if(v.default) s += 20;
+  if(v.localService) s += 5;
+  if(tier===0 && /compact|eloquence|novelty/.test(hay)) s -= 600;
+  return s;
+}
+function voiceQuality(v){
+  if(!v) return 'none';
+  var hay = voiceHay(v);
+  if(/premium|プレミアム|enhanced|拡張|natural|neural|siri|google/.test(hay)) return 'high';
+  if(/microsoft/.test(hay) && /online/.test(hay)) return 'high';
+  if(/compact|eloquence|novelty/.test(hay)) return 'low';
+  return 'standard';
+}
+function bestKoreanVoice(){
+  if(!('speechSynthesis' in window)) return null;
+  var vs = window.speechSynthesis.getVoices() || [];
+  var best = null, bestScore = -Infinity;
+  for(var i=0;i<vs.length;i++){
+    var lang = (vs[i].lang||'').toLowerCase().replace('_','-');
+    if(lang.indexOf('ko')!==0) continue;
+    var s = voiceScore(vs[i]);
+    if(s > bestScore){ bestScore = s; best = vs[i]; }
+  }
+  return best;
+}
+function voiceDisplayName(v){
+  var name = v.name || '韓国語音声';
+  var hay = voiceHay(v);
+  if(/premium|プレミアム/.test(hay) && !/premium|プレミアム/i.test(name)) name += '（プレミアム）';
+  else if(/enhanced|拡張/.test(hay) && !/enhanced|拡張/i.test(name)) name += '（拡張）';
+  return name;
+}
+function voiceInstallHint(){
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if(isIOS) return 'iPhone／iPadの場合：「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「韓国語」で、「Yuna（拡張）」をダウンロードしてください。';
+  if(/Android/.test(ua)) return 'Androidの場合：「設定」→「システム」→「言語と入力」→「テキスト読み上げの出力」で Google 音声サービスを選び、韓国語の音声データをインストールしてください（機種によりメニュー名が少し違うことがあります）。';
+  if(/Macintosh|Mac OS/.test(ua)) return 'Macの場合：「システム設定」→「アクセシビリティ」→「読み上げコンテンツ」→「システムの声」→「声を管理」で、韓国語の「Yuna（拡張）」をダウンロードしてください。';
+  if(/Windows/.test(ua)) return 'Windowsの場合：「設定」→「時刻と言語」→「言語と地域」で韓国語を追加し、音声（テキスト読み上げ）も一緒にインストールしてください。';
+  return '端末の設定で、韓国語の音声（テキスト読み上げ）をインストールしてください。';
+}
+var voiceCheckStarted = Date.now();
+function setTextIfChanged(el, text){ if(el && el.textContent !== text) el.textContent = text; }
+function refreshVoiceUI(){
+  var statusEl = document.getElementById('voiceStatus');
+  var noticeEl = document.getElementById('voiceNotice');
+  if(!statusEl || !noticeEl) return;
+  if(!('speechSynthesis' in window)){
+    setTextIfChanged(statusEl,'');
+    var unsupported = '<b>このブラウザでは音声再生に対応していません。</b>ChromeやSafariの最新版で開いてください。';
+    if(noticeEl.innerHTML !== unsupported) noticeEl.innerHTML = unsupported;
+    noticeEl.hidden = false;
+    return;
+  }
+  var vs = window.speechSynthesis.getVoices() || [];
+  /* 音声リストは遅れて届くことがあるので、届くまでは案内を出さない */
+  if(vs.length===0 && Date.now() - voiceCheckStarted < 3000){
+    setTextIfChanged(statusEl,'韓国語音声を確認しています…');
+    noticeEl.hidden = true;
+    setTimeout(refreshVoiceUI, 600);
+    return;
+  }
+  var best = bestKoreanVoice();
+  setTextIfChanged(statusEl, best ? '使用中の音声：'+voiceDisplayName(best) : '');
+  var q = voiceQuality(best);
+  if(q==='high' || q==='standard'){
+    noticeEl.hidden = true;
+    return;
+  }
+  var lead = best
+    ? '<b>もっと聞き取りやすい音声にできます。</b>今は標準（コンパクト）の韓国語音声で再生しています。高品質な韓国語音声を入れると、発音がぐっと自然になります。'
+    : '<b>韓国語音声が見つかりませんでした。</b>このままでは音声が再生されないか、別の言語の声で読まれることがあります。';
+  var html = lead + voiceInstallHint() + 'インストール後、この画面を開き直すと自動でその音声を使います。';
+  if(noticeEl.innerHTML !== html) noticeEl.innerHTML = html;
+  noticeEl.hidden = false;
+}
+function speak(text){
+  try{
+    if(!('speechSynthesis' in window)){ refreshVoiceUI(); return; }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR'; u.rate = rate;
+    var best = bestKoreanVoice();
+    if(best){ u.voice = best; if(best.lang) u.lang = best.lang; }
+    if(window.speechSynthesis.paused) window.speechSynthesis.resume();
+    window.speechSynthesis.speak(u);
+    refreshVoiceUI();
+  }catch(e){}
+}
+if('speechSynthesis' in window){
+  if(window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', refreshVoiceUI);
+  else window.speechSynthesis.onvoiceschanged = refreshVoiceUI;
+}
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) refreshVoiceUI(); });
+refreshVoiceUI();
+
+document.getElementById('spdSlow').addEventListener('click',function(){ rate=0.65; this.classList.add('sel'); document.getElementById('spdNorm').classList.remove('sel'); });
+document.getElementById('spdNorm').addEventListener('click',function(){ rate=1.0; this.classList.add('sel'); document.getElementById('spdSlow').classList.remove('sel'); });
+
+/* ---- 自分の声の録音・再生（画面を開いている間だけ保持） ---- */
+var REC = {};            /* key -> {url} */
+var recActive = null;    /* {key, recorder, stream, chunks, startedAt, timer} */
+var recAudio = null, recAudioKey = null;
+var REC_MAX_SEC = 30;
+function recorderHTML(key){
+  var k = esc(key);
+  return '<div class="recorder" data-recorder="'+k+'">'
+    + '<span class="rec-label">自分の声で練習 — 録音して、お手本と聞き比べましょう</span>'
+    + '<div class="rec-row">'
+    + '<button type="button" class="btn" data-rec-act="toggle" data-rec-key="'+k+'"><span class="rec-dot" aria-hidden="true"></span><span data-rec-toggle-label>録音する</span></button>'
+    + '<button type="button" class="btn" data-rec-act="play" data-rec-key="'+k+'" hidden>▶ 自分の声を聞く</button>'
+    + '<button type="button" class="btn" data-rec-act="delete" data-rec-key="'+k+'" hidden>削除</button>'
+    + '<span class="rec-status" data-rec-status role="status"></span>'
+    + '</div></div>';
+}
+function recFmt(sec){ sec=Math.max(0,Math.floor(sec)); return Math.floor(sec/60)+':'+('0'+(sec%60)).slice(-2); }
+function refreshRecorders(keepStatusKey){
+  document.querySelectorAll('[data-recorder]').forEach(function(box){
+    var key = box.getAttribute('data-recorder');
+    var isRec = !!(recActive && recActive.key===key);
+    var has = !!REC[key];
+    box.classList.toggle('recording', isRec);
+    var toggle = box.querySelector('[data-rec-act="toggle"]');
+    var play = box.querySelector('[data-rec-act="play"]');
+    var del = box.querySelector('[data-rec-act="delete"]');
+    var status = box.querySelector('[data-rec-status]');
+    toggle.querySelector('[data-rec-toggle-label]').textContent = isRec ? '止める' : (has ? '録り直す' : '録音する');
+    toggle.disabled = !!(recActive && !isRec);
+    play.hidden = !has || isRec;
+    del.hidden = !has || isRec;
+    play.textContent = (recAudioKey===key && recAudio && !recAudio.paused) ? '■ 止める' : '▶ 自分の声を聞く';
+    if(isRec){
+      status.className='rec-status';
+      status.textContent = '録音中 '+recFmt((Date.now()-recActive.startedAt)/1000)+' / 最大 '+recFmt(REC_MAX_SEC);
+    } else if(key!==keepStatusKey){
+      status.className='rec-status';
+      status.textContent = has ? '録音できました' : '';
+    }
+  });
+}
+function recSetError(key,msg){
+  refreshRecorders(key);
+  document.querySelectorAll('[data-recorder]').forEach(function(box){
+    if(box.getAttribute('data-recorder')===key){
+      var st=box.querySelector('[data-rec-status]'); st.className='rec-status err'; st.textContent=msg;
+    }
+  });
+}
+function stopRecPlayback(){
+  if(recAudio){ try{ recAudio.pause(); }catch(e){} recAudio=null; recAudioKey=null; }
+}
+function startRecording(key){
+  if(recActive) return;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
+    recSetError(key,'このブラウザでは録音できません。ChromeやSafariの最新版でお試しください。'); return;
+  }
+  stopRecPlayback();
+  try{ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch(e){}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    var mime='';
+    var candidates=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus',''];
+    for(var i=0;i<candidates.length;i++){
+      if(!candidates[i] || (window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(candidates[i]))){ mime=candidates[i]; break; }
+    }
+    var recorder;
+    try{ recorder = mime ? new MediaRecorder(stream,{mimeType:mime}) : new MediaRecorder(stream); }
+    catch(e){ recorder = new MediaRecorder(stream); }
+    recActive = {key:key, recorder:recorder, stream:stream, chunks:[], startedAt:Date.now(), timer:null};
+    recorder.ondataavailable = function(ev){ if(ev.data && ev.data.size) recActive.chunks.push(ev.data); };
+    recorder.onstop = function(){
+      var done = recActive; recActive = null;
+      if(done.timer) clearInterval(done.timer);
+      done.stream.getTracks().forEach(function(t){ t.stop(); });
+      if(done.chunks.length){
+        if(REC[done.key]) URL.revokeObjectURL(REC[done.key].url);
+        var blob = new Blob(done.chunks,{type:done.recorder.mimeType||'audio/webm'});
+        REC[done.key] = {url:URL.createObjectURL(blob)};
+      }
+      refreshRecorders();
+    };
+    recorder.start();
+    recActive.timer = setInterval(function(){
+      if(!recActive) return;
+      if((Date.now()-recActive.startedAt)/1000 >= REC_MAX_SEC){ stopRecording(); return; }
+      refreshRecorders();
+    },250);
+    refreshRecorders();
+  }).catch(function(){
+    recSetError(key,'マイクの許可が必要です。ブラウザの設定でマイクを許可してから、もう一度お試しください。');
+  });
+}
+function stopRecording(){
+  if(recActive && recActive.recorder.state !== 'inactive'){ try{ recActive.recorder.stop(); }catch(e){} }
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-rec-act]'); if(!b) return;
+  var key = b.getAttribute('data-rec-key'), act = b.getAttribute('data-rec-act');
+  if(act==='toggle'){
+    if(recActive && recActive.key===key) stopRecording(); else startRecording(key);
+  } else if(act==='play'){
+    if(recAudioKey===key && recAudio && !recAudio.paused){ stopRecPlayback(); refreshRecorders(); return; }
+    if(!REC[key]) return;
+    stopRecPlayback();
+    try{ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch(err){}
+    recAudio = new Audio(REC[key].url); recAudioKey = key;
+    recAudio.onended = function(){ recAudio=null; recAudioKey=null; refreshRecorders(); };
+    recAudio.onerror = function(){ recAudio=null; recAudioKey=null; recSetError(key,'再生できませんでした。録り直してみてください。'); };
+    var pr = recAudio.play();
+    if(pr && pr.catch) pr.catch(function(){ recAudio=null; recAudioKey=null; recSetError(key,'再生できませんでした。もう一度お試しください。'); });
+    refreshRecorders();
+  } else if(act==='delete'){
+    if(recAudioKey===key) stopRecPlayback();
+    if(REC[key]){ URL.revokeObjectURL(REC[key].url); delete REC[key]; }
+    refreshRecorders();
+  }
+});
+
+
+var spkSvg = '<svg class="spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+function tileHTML(g, say, pron, hint, small){
+  return '<button type="button" class="tile" data-say="'+say.replace(/"/g,'&quot;')+'">'
+    + '<span class="g kr'+(small?' sm':'')+'">'+g+'</span>'
+    + (pron?'<span class="pron">'+pron+'</span>':'')
+    + (hint?'<span class="hint">'+hint+'</span>':'')
+    + spkSvg + '</button>';
+}
+function fillGrid(id, items){
+  var el = document.getElementById(id); if(!el) return;
+  el.innerHTML = items.map(function(it){ return tileHTML(it[0], it[1], it[2], it[3], it[4]); }).join('');
+}
+document.addEventListener('click', function(e){
+  var t = e.target.closest('[data-say]');
+  if(t){ document.querySelectorAll('.tile.playing,.pair.playing,.word.playing').forEach(function(x){x.classList.remove('playing')}); t.classList.add('playing'); speak(t.getAttribute('data-say')); setTimeout(function(){t.classList.remove('playing')},900); }
+});
+
+/* ---- 母音 ---- */
+fillGrid('vowelBasic', [
+ ['ㅏ','아','ア','口を大きく開ける'],
+ ['ㅑ','야','ヤ','ㅏに「イ」の勢いを足す'],
+ ['ㅓ','어','オ（口を開ける）','口を開けて出すオ'],
+ ['ㅕ','여','ヨ（口を開ける）','ㅓの「ヨ」バージョン'],
+ ['ㅗ','오','オ（唇を丸く）','唇をすぼめるオ'],
+ ['ㅛ','요','ヨ（唇を丸く）','ㅗの「ヨ」バージョン'],
+ ['ㅜ','우','ウ','唇を前に突き出す'],
+ ['ㅠ','유','ユ','ㅜの「ユ」バージョン'],
+ ['ㅡ','으','ウ（唇は平ら）','唇を横に引く'],
+ ['ㅣ','이','イ','日本語のイに近い']
+]);
+fillGrid('vowelDouble', [
+ ['ㅐ','애','エ','ㅏ＋ㅣ が縮まった音'],
+ ['ㅒ','얘','イェ','ㅐの「ヤ行」'],
+ ['ㅔ','에','エ','ㅓ＋ㅣ が縮まった音'],
+ ['ㅖ','예','イェ','ㅔの「ヤ行」'],
+ ['ㅘ','와','ワ','ㅗ＋ㅏ'],
+ ['ㅙ','왜','ウェ','ㅗ＋ㅐ'],
+ ['ㅚ','외','ウェ／オェ','ㅗ＋ㅣ'],
+ ['ㅝ','워','ウォ','ㅜ＋ㅓ'],
+ ['ㅞ','웨','ウェ','ㅜ＋ㅔ'],
+ ['ㅟ','위','ウィ','ㅜ＋ㅣ'],
+ ['ㅢ','의','ウィ／イ','ㅡ＋ㅣ、位置で変化']
+]);
+
+/* ---- 子音 ---- */
+fillGrid('consBasic', [
+ ['ㄱ','가','カ行（弱）','息は弱めのク・グの中間'],
+ ['ㄴ','나','ナ行','日本語のナ行と同じ'],
+ ['ㄷ','다','タ行（弱）','息は弱めのト・ドの中間'],
+ ['ㄹ','라','ラ行','軽く弾く音'],
+ ['ㅁ','마','マ行','日本語のマ行と同じ'],
+ ['ㅂ','바','パ行（弱）','息は弱めのプ・ブの中間'],
+ ['ㅅ','사','サ行','日本語のサ行に近い'],
+ ['ㅇ','아','（無音）','文頭では音なし'],
+ ['ㅈ','자','チャ行（弱）','息弱めのチャ・ジャの中間'],
+ ['ㅊ','차','チャ行（強）','息を強く出すチャ'],
+ ['ㅋ','카','カ行（強）','息を強く出すカ'],
+ ['ㅌ','타','タ行（強）','息を強く出すタ'],
+ ['ㅍ','파','パ行（強）','息を強く出すパ'],
+ ['ㅎ','하','ハ行','日本語のハ行に近い']
+]);
+fillGrid('consTense', [
+ ['ㄲ','까','ッカ','喉を詰めて「ッカ」'],
+ ['ㄸ','따','ッタ','喉を詰めて「ッタ」'],
+ ['ㅃ','빠','ッパ','喉を詰めて「ッパ」'],
+ ['ㅆ','싸','ッサ','息を止めて鋭い「ッサ」'],
+ ['ㅉ','짜','ッチャ','喉を詰めて「ッチャ」']
+]);
+
+/* ---- パッチム ---- */
+var batchimRows = [
+ ['ㄱ','ㄱ・ㅋ・ㄲ','책 チェク→「チェッ」','口の奥を閉じる'],
+ ['ㄴ','ㄴ','산 サン','舌先を歯茎につける'],
+ ['ㄷ','ㄷ・ㅅ・ㅈ・ㅊ・ㅌ・ㅎ','옷 オッ','舌で止める（ッ）'],
+ ['ㄹ','ㄹ','물 ムル','舌を軽く巻く L'],
+ ['ㅁ','ㅁ','밤 バム','唇を閉じる'],
+ ['ㅂ','ㅂ・ㅍ','집 チプ→「チッ」','唇を閉じて止める'],
+ ['ㅇ','ㅇ','방 バン','鼻に抜ける ング']
+];
+document.getElementById('batchimTable').innerHTML = batchimRows.map(function(r){
+  return '<tr><td><span class="kr">'+r[0]+'</span></td><td class="kr">'+r[1]+'</td><td><button type="button" class="btn" data-say="'+r[2].split(' ')[0]+'">▶ <span class="kr">'+r[2]+'</span></button></td><td>'+r[3]+'</td></tr>';
+}).join('');
+fillGrid('batchimWords', [
+ ['한','한','ハン','한＝1つ／韓'],
+ ['국','국','クッ','国（くに）'],
+ ['말','말','マル','言葉・馬'],
+ ['밥','밥','バッ','ご飯'],
+ ['물','물','ムル','水'],
+ ['산','산','サン','山'],
+ ['책','책','チェッ','本'],
+ ['집','집','チッ','家'],
+ ['방','방','バン','部屋'],
+ ['문','문','ムン','ドア'],
+ ['길','길','キル','道'],
+ ['밤','밤','バム','夜']
+]);
+
+/* ---- 単語 ---- */
+var words = [
+ ['사과','りんご','사＋과'],['우유','牛乳','우＋유'],['학교','学校','학＋교'],['바다','海','바＋다'],
+ ['하늘','空','하＋늘'],['고기','肉','고＋기'],['모자','帽子','모＋자'],['의자','椅子','의＋자'],
+ ['가방','かばん','가＋방'],['구두','靴（革靴）','구＋두'],['나무','木','나＋무'],['다리','橋／脚','다＋리'],
+ ['비','雨','비'],['눈','雪／目','눈'],['밥','ご飯','밥（パッチム）'],['물','水','물（パッチム）'],
+ ['책','本','책（パッチム）'],['집','家','집（パッチム）'],['엄마','お母さん','엄＋마'],['아빠','お父さん','아＋빠'],
+ ['친구','友だち','친＋구'],['한국','韓国','한＋국'],['사랑','愛','사＋랑'],['감사','感謝','감＋사']
+];
+document.getElementById('wordGrid').innerHTML = words.map(function(w){
+  return '<button type="button" class="word" data-say="'+w[0]+'"><span class="w kr">'+w[0]+'</span><span class="m">'+w[1]+'</span><span class="br">'+w[2]+'</span></button>';
+}).join('');
+
+/* ---- 特別コーナー ---- */
+function pair(w,m,tag,color){ return '<button type="button" class="pair" data-say="'+w+'"><span class="tag" style="color:'+(color||'var(--violet)')+'">'+tag+'</span><br><span class="w kr">'+w+'</span><br><span class="m">'+m+'</span></button>'; }
+var specs = [
+ { n:1, title:'平音・激音・濃音 ― 3つの「カ行」', kr:'평음 · 격음 · 경음',
+   body:'<p>日本語のカ行は1種類ですが、韓国語には<strong>平音（弱い）・激音（息が強い）・濃音（喉を詰める）</strong>の3種類があります。ㄱ／ㅋ／ㄲ、ㄷ／ㅌ／ㄸ、ㅂ／ㅍ／ㅃ、ㅈ／ㅊ／ㅉ、ㅅ／ㅆ がそれぞれ3つ（ㅅは2つ）セットです。意味がまったく変わるので、ここが一番大事なポイントです。</p>',
+   pairs: pair('달','月','平音 ㄷ')+pair('탈','仮面','激音 ㅌ')+pair('딸','娘','濃音 ㄸ'),
+   pairs2: pair('불','火','平音 ㅂ')+pair('풀','草／のり','激音 ㅍ')+pair('뿔','角（つの）','濃音 ㅃ'),
+   pairs3: pair('자','さあ／定規','平音 ㅈ')+pair('차','車／お茶','激音 ㅊ')+pair('짜','しょっぱい（짜다）','濃音 ㅉ'),
+   tip:'<b>見分け方：</b> 手のひらを口の前に当ててみてください。<strong>激音</strong>（ㅋㅌㅍㅊ）は息が「フッ」と強く当たります。<strong>平音</strong>は息が弱く、<strong>濃音</strong>は息がほぼ出ず、喉に力を入れて詰まらせる感じです。濃音は日本語の小さい「ッ」のあとの音（「ッカ」「ッパ」）をイメージするとつかみやすいです。' },
+ { n:2, title:'ㅓ と ㅗ ― 2つの「オ」', kr:'ㅓ 와 ㅗ',
+   body:'<p>どちらも「オ」に聞こえますが、口の形が違います。<strong><span class="kr">ㅗ</span> は唇を丸くすぼめる</strong>オ、<strong><span class="kr">ㅓ</span> は口を縦に開けて唇の力を抜く</strong>オです。</p>',
+   pairs: pair('거','〜するもの（口語）','ㅓ')+pair('고','〜して（고）','ㅗ'),
+   pairs2: pair('서','立つ（서다）','ㅓ')+pair('소','牛','ㅗ'),
+   tip:'<b>練習法：</b> ㅗ は「オ」と言いながら唇を前に突き出す、ㅓ は「ア」と「オ」の中間のように口を開けたまま出す。鏡で唇の丸さを確認しながら交互に言ってみてください。' },
+ { n:3, title:'ㅡ ― 日本語にない「ウ」', kr:'ㅡ',
+   body:'<p><span class="kr">ㅡ</span> は日本語の「ウ」と書かれることが多いですが、唇の形が正反対です。日本語のウは唇をすぼめますが、<span class="kr">ㅡ</span> は<strong>唇を平らに横へ引いて</strong>、口の中の奥で短く出します。「イ」と言いかけて喉の奥で止めるような感覚です。</p>',
+   pairs: pair('그','その','ㅡ')+pair('구','区／9','ㅜ（唇を突き出す）'),
+   pairs2: pair('스','쓰다（書く）の頭の音','ㅡ')+pair('수','数／できる','ㅜ'),
+   tip:'<b>コツ：</b> 唇を横に「イー」と引いた形のまま、「ウ」と言うつもりで声を出すと ㅡ に近づきます。' },
+ { n:4, title:'パッチム ― 足さない、止める', kr:'받침',
+   body:'<p>日本語は必ず母音で終わるので、つい最後に母音を足してしまいます（<span class="kr">밥</span>→「バプ」、<span class="kr">한국</span>→「ハンクク」）。パッチムは<strong>新しい音を出すのではなく、口を閉じて音を止める動作</strong>です。代表音は ㄱ・ㄴ・ㄷ・ㄹ・ㅁ・ㅂ・ㅇ の7つだけです。</p>',
+   pairs: pair('밥','ご飯','ㅂで唇を閉じて止める')+pair('책','本','ㄱで奥を閉じる')+pair('옷','服','ㄷで「ッ」と止める'),
+   tip:'<b>練習法：</b> 「バッ」「チェッ」「オッ」のように、日本語の促音（ッ）で言い切る練習から始めると、母音を足す癖が抜けやすいです。' },
+ { n:5, title:'連音 ― 次の文字とつながる', kr:'연음',
+   body:'<p>パッチムの次に母音（ㅇで始まる文字）が来ると、パッチムの音が次の文字に移って発音されます。文字通りに読まないので、最初は戸惑います。</p>',
+   pairs: pair('음악','音楽 → 実際の発音 [으막] ウマク','連音')+pair('한국어','韓国語 → [한구거] ハングゴ','連音')+pair('먹어요','食べます → [머거요] モゴヨ','連音'),
+   tip:'<b>覚え方：</b> 「パッチムは次の母音に引っ越す」と覚えてください。単語ごとに実際の発音を聞いて覚えるのが早いです。各ボタンを押すと実際のつながった発音が聞けます。' },
+ { n:6, title:'鼻音化 ― ㅂ・ㄷ・ㄱ が ン音に変わる', kr:'비음화',
+   body:'<p>パッチムの ㄱ・ㄷ・ㅂ の次に ㄴ や ㅁ が来ると、パッチムが ㅇ・ㄴ・ㅁ に変わります。代表例があいさつの <span class="kr">합니다</span> で、実際の発音は [함니다] です。</p>',
+   pairs: pair('합니다','します → [함니다] ハムニダ','ㅂ→ㅁ')+pair('입니다','です → [임니다] イムニダ','ㅂ→ㅁ')+pair('국물','スープ → [궁물] クンムル','ㄱ→ㅇ'),
+   tip:'<b>ポイント：</b> 理屈で覚えるより、<span class="kr">합니다・입니다</span> のような超頻出フレーズを「音のかたまり」で覚えてしまうのが実用的です。' },
+ { n:7, title:'ㄹ ― 場所で変わる音', kr:'ㄹ 의 발음',
+   body:'<p><span class="kr">ㄹ</span> は位置によって音が変わります。<strong>母音と母音の間では舌先を軽く弾く</strong>（日本語のラ行に近い）音、<strong>パッチムでは英語の L</strong> のような音、<strong>ㄹが2つ続くと はっきりした L</strong> の音になります。</p>',
+   pairs: pair('사랑','愛','母音の間＝軽く弾く')+pair('물','水','パッチム＝L')+pair('빨리','早く','ㄹㄹ＝はっきり L'),
+   tip:'<b>コツ：</b> パッチムの ㄹ で日本語の「ル」と言い切ると母音が残ります。舌先を上の歯茎につけたまま「止める」のが L の感覚です。' },
+ { n:8, title:'ㅐ と ㅔ ― 実はほぼ同じ音', kr:'ㅐ 와 ㅔ',
+   body:'<p>教科書では <span class="kr">ㅐ</span>（エ）と <span class="kr">ㅔ</span>（エ）を区別しますが、<strong>現代の韓国ではほとんどの人がほぼ同じ音で発音</strong>しています。ニュースのアナウンサーでも区別しないことが多いくらいです。</p>',
+   pairs: pair('개','犬','ㅐ')+pair('게','カニ','ㅔ'),
+   tip:'<b>安心してください：</b> 聞き分けができなくても、日常会話で困ることはまずありません。書くときにどっちか（単語のつづり）だけ注意すれば大丈夫です。ここは頑張りすぎなくてOKなポイントです。' }
+];
+/* 各テーマのサンプル単語（聞き分けたい音＝対立のメンバーごとに1つずつ。
+   お手本を聞いて、自分の声を録音して聞き比べる練習用）
+   [メンバーのラベル, 単語, 日本語の意味, 発音ポイント] */
+var specSamples = {
+ /* ① 平音・激音・濃音（달／탈／딸 の ㄷ 系列で3つ） */
+ 1:[['平音 ㄷ','다리','橋／脚','最初の ㄷ は平音。息をあまり出さず、弱めの「タ」と「ダ」の中間のように出します。'],
+    ['激音 ㅌ','토끼','うさぎ','最初の ㅌ は激音。手のひらに息が当たるくらい、「フッ」と強く息を出します。'],
+    ['濃音 ㄸ','딸기','いちご','最初の ㄸ は濃音。喉を詰めて「ッタ」と出し、息はほとんど出しません。']],
+ /* ② ㅓ と ㅗ */
+ 2:[['ㅓ','서울','ソウル','서 の ㅓ は口を開けたオ。唇を丸くすぼめないのがポイントです。'],
+    ['ㅗ','고양이','猫','고 の ㅗ は唇を丸くすぼめるオ。서울 の 서（口を開けるオ）と比べてみてください。']],
+ /* ③ ㅡ と ㅜ */
+ 3:[['ㅡ','음식','食べ物','음 の ㅡ は唇を横に引いたまま、短く出します。'],
+    ['ㅜ','우유','牛乳','우 の ㅜ は唇を前に突き出すウ。음식 の ㅡ（唇を横に引く）と正反対の口の形です。']],
+ /* ④ パッチムの止める音 3つ（ㅂ・ㄱ・ㄷ） */
+ 4:[['パッチム ㅂ','집','家','집 の ㅂ は唇を閉じて音を止めます。「チプ」と母音を足さないのがポイントです。'],
+    ['パッチム ㄱ','한국','韓国','한 の ㄴ も 국 の ㄱ も、母音を足さずに音を止めます。ㄱ は口の奥を閉じます。'],
+    ['パッチム ㄷ の音','낮','昼間','낮 の実際の発音は [낟]。最後の ㅈ は ㄷ の音になり、舌で「ッ」と止めます。']],
+ /* ⑤ 連音の例 3つ */
+ 5:[['ㅁ の連音','음악','音楽','実際の発音は [으막]。음 のパッチム ㅁ が次の 악 に引っ越します。'],
+    ['ㄱ の連音','한국어','韓国語','実際の発音は [한구거]。국 の ㄱ が次の 어 に引っ越します。'],
+    ['動詞の連音','먹어요','食べます','実際の発音は [머거요]。먹 の ㄱ が次の 어 に引っ越します。']],
+ /* ⑥ 鼻音化の例 3つ */
+ 6:[['ㅂ → ㅁ','감사합니다','ありがとうございます','実際の発音は [감사함니다]。합 の ㅂ が ㅁ に変わります。'],
+    ['ㅂ → ㅁ','입니다','です','実際の発音は [임니다]。입 の ㅂ が ㅁ に変わります。自己紹介でよく使います。'],
+    ['ㄱ → ㅇ','국물','スープ','実際の発音は [궁물]。국 の ㄱ が ㅇ（鼻に抜けるン）の音に変わります。']],
+ /* ⑦ ㄹ の3つの場所 */
+ 7:[['母音と母音の間','사랑','愛','랑 の ㄹ は母音と母音の間。舌先を軽く弾く、日本語のラ行に近い音です。'],
+    ['パッチムの ㄹ','겨울','冬','울 の ㄹ はパッチム。舌先を上の歯茎につけたまま L で止めます。'],
+    ['ㄹ が2つ続く','빨리','早く','빨리 は ㄹ が2つ続き、はっきりした L の音になります。舌先を上の歯茎につけたまま言います。']],
+ /* ⑧ ㅐ と ㅔ */
+ 8:[['ㅐ','내일','明日','내 の ㅐ は「エ」で大丈夫です。ㅔ とほぼ同じ音で通じます。'],
+    ['ㅔ','세수','洗顔','세 の ㅔ は「エ」。내일 の ㅐ とほぼ同じ音で大丈夫です。つづりだけ区別しましょう。']]
+};
+function specSampleHTML(s){
+  var list = specSamples[s.n]; if(!list || !list.length) return '';
+  return '<div class="spec-sample"><span class="sample-label">サンプル単語で練習（'+list.length+'つ）</span>'
+   + list.map(function(sm,i){
+       return '<div class="spec-sample-item"><span class="sample-tag">'+esc(sm[0])+'</span>'
+        + '<div class="sample-row"><span class="sample-w kr">'+esc(sm[1])+'</span>'
+        + '<span class="sample-info"><span class="sample-mean">'+esc(sm[2])+'</span><span class="sample-point">'+esc(sm[3])+'</span></span>'
+        + '<button type="button" class="btn primary" data-say="'+esc(sm[1])+'">▶ お手本を聞く</button></div>'
+        + recorderHTML('spec:'+s.n+':'+i) + '</div>';
+     }).join('')
+   + '</div>';
+}
+document.getElementById('specList').innerHTML = specs.map(function(s){
+  return '<div class="card spec"><h3><span class="num">'+s.n+'</span><span>'+s.title+' <span class="kr" style="color:var(--violet)">'+s.kr+'</span></span></h3>'
+   + s.body
+   + '<div class="pairrow">'+s.pairs+'</div>'
+   + (s.pairs2?'<div class="pairrow">'+s.pairs2+'</div>':'')
+   + (s.pairs3?'<div class="pairrow">'+s.pairs3+'</div>':'')
+   + '<div class="tip">'+s.tip+'</div>'
+   + specSampleHTML(s) + '</div>';
+}).join('');
+
+/* ---- 単語 ---- */
+var VOCAB = [
+ {name:'あいさつ・人', kr:'인사 · 사람', words:[
+  ['안녕하세요','こんにちは','안녕하세요.','こんにちは。'],['감사합니다','ありがとうございます','감사합니다.','ありがとうございます。'],['죄송합니다','すみません','죄송합니다.','すみません。'],['괜찮아요','大丈夫です','괜찮아요.','大丈夫です。'],['네','はい','네, 맞아요.','はい、そうです。'],['아니요','いいえ','아니요, 학생이에요.','いいえ、学生です。'],['이름','名前','이름이 뭐예요?','名前は何ですか。'],['사람','人','사람이 많아요.','人が多いです。'],['친구','友だち','친구와 공부해요.','友だちと勉強します。'],['가족','家族','가족이 일본에 있어요.','家族が日本にいます。'],['어머니','母','어머니는 선생님이에요.','母は先生です。'],['아버지','父','아버지는 회사원이에요.','父は会社員です。'],['형','兄（男性から見て）','형이 한국에 살아요.','兄は韓国に住んでいます。'],['누나','姉（男性から見て）','누나는 학생이에요.','姉は学生です。'],['오빠','兄（女性から見て）','오빠는 회사원이에요.','兄は会社員です。'],['언니','姉（女性から見て）','언니와 영화를 봐요.','姉と映画を見ます。'],['동생','弟・妹','동생이 학교에 가요.','弟／妹が学校へ行きます。'],['선생님','先生','선생님, 질문이 있어요.','先生、質問があります。'],['학생','学生','저는 학생이에요.','私は学生です。'],['회사원','会社員','회사원은 회사에서 일해요.','会社員は会社で働きます。']
+ ]},
+ {name:'時間・曜日', kr:'시간 · 요일', words:[
+  ['오늘','今日','오늘은 월요일이에요.','今日は月曜日です。'],['내일','明日','내일 만나요.','明日会いましょう。'],['어제','昨日','어제 비가 왔어요.','昨日、雨が降りました。'],['지금','今','지금 몇 시예요?','今、何時ですか。'],['아침','朝','아침에 운동해요.','朝、運動します。'],['점심','昼・昼ご飯','점심을 먹었어요.','昼ご飯を食べました。'],['저녁','夕方・夕食','저녁에 집에 가요.','夕方、家へ帰ります。'],['밤','夜','밤에 책을 읽어요.','夜、本を読みます。'],['오전','午前','오전 아홉 시예요.','午前9時です。'],['오후','午後','오후 세 시에 만나요.','午後3時に会いましょう。'],['시간','時間','시간이 없어요.','時間がありません。'],['분','分','십 분만 기다려 주세요.','10分だけ待ってください。'],['시','時','한 시에 시작해요.','1時に始まります。'],['월요일','月曜日','월요일에 학교에 가요.','月曜日に学校へ行きます。'],['화요일','火曜日','화요일은 바빠요.','火曜日は忙しいです。'],['수요일','水曜日','수요일에 영화를 봐요.','水曜日に映画を見ます。'],['목요일','木曜日','목요일에 친구를 만나요.','木曜日に友だちに会います。'],['금요일','金曜日','금요일 저녁에 쉬어요.','金曜日の夕方に休みます。'],['토요일','土曜日','토요일에 쇼핑해요.','土曜日に買い物をします。'],['일요일','日曜日','일요일에는 집에서 쉬어요.','日曜日は家で休みます。']
+ ]},
+ {name:'場所・移動', kr:'장소 · 이동', words:[
+  ['집','家','집에 있어요.','家にいます。'],['학교','学校','학교에서 한국어를 공부해요.','学校で韓国語を勉強します。'],['회사','会社','회사에서 일해요.','会社で働きます。'],['병원','病院','병원에 가야 해요.','病院へ行かなければなりません。'],['약국','薬局','약국에서 약을 사요.','薬局で薬を買います。'],['은행','銀行','은행은 어디에 있어요?','銀行はどこにありますか。'],['시장','市場','시장에서 과일을 사요.','市場で果物を買います。'],['가게','店','가게가 가까워요.','店が近いです。'],['식당','レストラン・食堂','식당에서 비빔밥을 먹어요.','食堂でビビンバを食べます。'],['카페','カフェ','카페에서 커피를 마셔요.','カフェでコーヒーを飲みます。'],['공원','公園','공원에서 운동해요.','公園で運動します。'],['역','駅','역에서 친구를 만나요.','駅で友だちに会います。'],['공항','空港','공항에 버스로 가요.','空港へバスで行きます。'],['호텔','ホテル','호텔은 역 근처에 있어요.','ホテルは駅の近くにあります。'],['화장실','トイレ','화장실은 어디예요?','トイレはどこですか。'],['방','部屋','방이 커요.','部屋が大きいです。'],['길','道','이 길로 가세요.','この道を行ってください。'],['버스','バス','버스를 타요.','バスに乗ります。'],['지하철','地下鉄','지하철이 빨라요.','地下鉄が速いです。'],['택시','タクシー','택시를 불러 주세요.','タクシーを呼んでください。']
+ ]},
+ {name:'食べ物・買い物', kr:'음식 · 쇼핑', words:[
+  ['밥','ご飯','밥을 먹어요.','ご飯を食べます。'],['물','水','물을 마셔요.','水を飲みます。'],['커피','コーヒー','커피를 좋아해요.','コーヒーが好きです。'],['차','お茶','차를 한 잔 마셔요.','お茶を一杯飲みます。'],['우유','牛乳','우유를 사요.','牛乳を買います。'],['빵','パン','빵이 맛있어요.','パンがおいしいです。'],['과일','果物','과일을 좋아해요.','果物が好きです。'],['사과','りんご','사과가 달아요.','りんごが甘いです。'],['고기','肉','고기를 먹어요.','肉を食べます。'],['생선','魚','생선을 좋아해요.','魚が好きです。'],['김치','キムチ','김치가 매워요.','キムチが辛いです。'],['비빔밥','ビビンバ','비빔밥을 주세요.','ビビンバをください。'],['메뉴','メニュー','메뉴를 보여 주세요.','メニューを見せてください。'],['가격','値段','가격이 얼마예요?','値段はいくらですか。'],['돈','お金','돈이 없어요.','お金がありません。'],['카드','カード','카드로 계산해요.','カードで支払います。'],['현금','現金','현금으로 낼게요.','現金で払います。'],['가방','かばん','가방이 무거워요.','かばんが重いです。'],['옷','服','옷을 사요.','服を買います。'],['신발','靴','신발이 편해요.','靴が楽です。']
+ ]},
+ {name:'日常の動詞', kr:'동사', words:[
+  ['가다','行く','학교에 가요.','学校へ行きます。'],['오다','来る','친구가 집에 와요.','友だちが家に来ます。'],['먹다','食べる','밥을 먹어요.','ご飯を食べます。'],['마시다','飲む','물을 마셔요.','水を飲みます。'],['보다','見る','영화를 봐요.','映画を見ます。'],['듣다','聞く','음악을 들어요.','音楽を聞きます。'],['말하다','話す','한국어로 말해요.','韓国語で話します。'],['읽다','読む','책을 읽어요.','本を読みます。'],['쓰다','書く・使う','편지를 써요.','手紙を書きます。'],['공부하다','勉強する','한국어를 공부해요.','韓国語を勉強します。'],['일하다','働く','회사에서 일해요.','会社で働きます。'],['자다','寝る','밤에 자요.','夜、寝ます。'],['일어나다','起きる','아침 일곱 시에 일어나요.','朝7時に起きます。'],['사다','買う','시장에서 과일을 사요.','市場で果物を買います。'],['만나다','会う','친구를 만나요.','友だちに会います。'],['기다리다','待つ','버스 정류장에서 기다려요.','バス停で待ちます。'],['알다','知る・分かる','한국어를 조금 알아요.','韓国語が少し分かります。'],['모르다','知らない・分からない','길을 몰라요.','道が分かりません。'],['좋아하다','好きだ','커피를 좋아해요.','コーヒーが好きです。'],['사랑하다','愛する','가족을 사랑해요.','家族を愛しています。']
+ ]},
+ {name:'形容詞・状態', kr:'형용사', words:[
+  ['크다','大きい','방이 커요.','部屋が大きいです。'],['작다','小さい','가방이 작아요.','かばんが小さいです。'],['좋다','よい','날씨가 좋아요.','天気がいいです。'],['나쁘다','悪い','기분이 나빠요.','気分が悪いです。'],['맛있다','おいしい','김치가 맛있어요.','キムチがおいしいです。'],['맛없다','まずい','이 음식은 맛없어요.','この食べ物はまずいです。'],['비싸다','高い','이 옷은 비싸요.','この服は高いです。'],['싸다','安い','사과가 싸요.','りんごが安いです。'],['빠르다','速い','지하철이 빨라요.','地下鉄が速いです。'],['느리다','遅い','버스가 느려요.','バスが遅いです。'],['쉽다','易しい','한국어가 쉬워요.','韓国語が易しいです。'],['어렵다','難しい','문법이 어려워요.','文法が難しいです。'],['재미있다','面白い','영화가 재미있어요.','映画が面白いです。'],['바쁘다','忙しい','오늘은 바빠요.','今日は忙しいです。'],['피곤하다','疲れている','일이 많아서 피곤해요.','仕事が多くて疲れています。'],['행복하다','幸せだ','가족과 함께 있으면 행복해요.','家族と一緒にいると幸せです。'],['춥다','寒い','겨울은 추워요.','冬は寒いです。'],['덥다','暑い','여름은 더워요.','夏は暑いです。'],['가깝다','近い','역이 가까워요.','駅が近いです。'],['멀다','遠い','공항이 멀어요.','空港が遠いです。']
+ ]},
+ {name:'数・量・位置', kr:'숫자 · 위치', words:[
+  ['하나','1つ','사과 하나 주세요.','りんごを1つください。'],['둘','2つ','두 명이 왔어요.','2人来ました。'],['셋','3つ','세 시에 만나요.','3時に会いましょう。'],['넷','4つ','네 개 있어요.','4個あります。'],['다섯','5つ','다섯 명이 공부해요.','5人が勉強します。'],['여섯','6つ','여섯 시에 일어나요.','6時に起きます。'],['일곱','7つ','일곱 시에 아침을 먹어요.','7時に朝ご飯を食べます。'],['여덟','8つ','여덟 시에 학교에 가요.','8時に学校へ行きます。'],['아홉','9つ','아홉 시에 공부해요.','9時に勉強します。'],['열','10','열 명이 있어요.','10人います。'],['많이','たくさん','물을 많이 마셔요.','水をたくさん飲みます。'],['조금','少し','한국어를 조금 알아요.','韓国語が少し分かります。'],['모두','みんな・全部','모두 왔어요.','みんな来ました。'],['여기','ここ','여기에 앉으세요.','ここに座ってください。'],['거기','そこ','거기에 책이 있어요.','そこに本があります。'],['저기','あそこ','저기에 역이 있어요.','あそこに駅があります。'],['위','上','책상 위에 책이 있어요.','机の上に本があります。'],['아래','下','의자 아래에 가방이 있어요.','椅子の下にかばんがあります。'],['앞','前','학교 앞에 카페가 있어요.','学校の前にカフェがあります。'],['뒤','後ろ','집 뒤에 공원이 있어요.','家の後ろに公園があります。']
+ ]},
+ {name:'天気・体・気持ち', kr:'날씨 · 몸 · 기분', words:[
+  ['날씨','天気','오늘 날씨가 좋아요.','今日は天気がいいです。'],['비','雨','비가 와요.','雨が降ります。'],['눈','雪・目','눈이 와요.','雪が降ります。'],['바람','風','바람이 불어요.','風が吹きます。'],['구름','雲','구름이 많아요.','雲が多いです。'],['해','太陽','해가 밝아요.','太陽が明るいです。'],['달','月','달이 밝아요.','月が明るいです。'],['계절','季節','봄은 따뜻한 계절이에요.','春は暖かい季節です。'],['머리','頭','머리가 아파요.','頭が痛いです。'],['얼굴','顔','얼굴이 작아요.','顔が小さいです。'],['손','手','손을 씻어요.','手を洗います。'],['발','足','발이 아파요.','足が痛いです。'],['몸','体','몸이 피곤해요.','体が疲れています。'],['아프다','痛い・病気だ','배가 아파요.','お腹が痛いです。'],['건강','健康','건강이 중요해요.','健康が大切です。'],['기분','気分','기분이 좋아요.','気分がいいです。'],['기쁘다','うれしい','선물을 받아서 기뻐요.','プレゼントをもらってうれしいです。'],['슬프다','悲しい','영화가 슬퍼요.','映画が悲しいです。'],['무섭다','怖い','밤길이 무서워요.','夜道が怖いです。'],['걱정','心配','걱정하지 마세요.','心配しないでください。']
+ ]}
+];
+var vocabCat = 0, vocabStrokes = {}, vocabTexts = {};
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function vocabKey(cat, word){ return cat + ':' + word; }
+
+/* ---- メモの保存（このブラウザに自動保存。録音は保存しない） ---- */
+var MEMO_STORE_KEY = 'hangugeo-gongbu:memo-v1';
+var memoSaveTimer = null;
+function setMemoSaveStatus(msg, isError){
+  document.querySelectorAll('.memo-save-status').forEach(function(el){
+    el.textContent = msg;
+    el.style.color = isError ? 'var(--accent)' : 'var(--teal)';
+  });
+}
+function loadMemos(){
+  try{
+    var raw = window.localStorage.getItem(MEMO_STORE_KEY);
+    if(!raw) return;
+    var data = JSON.parse(raw);
+    if(!data || typeof data !== 'object') return;
+    if(data.strokes && typeof data.strokes === 'object'){
+      Object.keys(data.strokes).forEach(function(k){
+        var arr = data.strokes[k];
+        if(!Array.isArray(arr)) return;
+        var strokes = arr.filter(function(s){
+          return s && (s.m === 'pen' || s.m === 'eraser') && Array.isArray(s.p) && s.p.length;
+        }).map(function(s){
+          return { m:s.m, w:(typeof s.w === 'number' && s.w > 0) ? s.w : 4,
+                   p:s.p.filter(function(pt){ return Array.isArray(pt) && isFinite(pt[0]) && isFinite(pt[1]); }) };
+        }).filter(function(s){ return s.p.length; });
+        if(strokes.length) vocabStrokes[k] = strokes;
+      });
+    }
+    if(data.texts && typeof data.texts === 'object'){
+      Object.keys(data.texts).forEach(function(k){
+        if(typeof data.texts[k] === 'string' && data.texts[k]) vocabTexts[k] = data.texts[k];
+      });
+    }
+  }catch(e){ /* 保存データが読めない場合は空の状態で始める */ }
+}
+function saveMemos(){
+  if(memoSaveTimer){ clearTimeout(memoSaveTimer); memoSaveTimer = null; }
+  try{
+    window.localStorage.setItem(MEMO_STORE_KEY, JSON.stringify({ v:1, strokes:vocabStrokes, texts:vocabTexts }));
+    setMemoSaveStatus('メモを保存しました', false);
+  }catch(e){
+    setMemoSaveStatus('メモを保存できませんでした。ブラウザの保存容量や設定をご確認ください。', true);
+  }
+}
+function scheduleSaveMemos(){
+  if(memoSaveTimer) clearTimeout(memoSaveTimer);
+  memoSaveTimer = setTimeout(saveMemos, 400);
+}
+window.addEventListener('pagehide', function(){ if(memoSaveTimer) saveMemos(); });
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'hidden' && memoSaveTimer) saveMemos();
+});
+loadMemos();
+
+function updateVocabStat(shown){
+  var memoCount = Object.keys(vocabStrokes).filter(function(k){ return k.indexOf('grammar:') !== 0 && vocabStrokes[k] && vocabStrokes[k].length; }).length
+    + Object.keys(vocabTexts).filter(function(k){ return vocabTexts[k]; }).length;
+  document.getElementById('vocabStat').textContent = shown + '語を表示中 ／ メモ ' + memoCount + '件';
+}
+/* ペン欄（単語メモ・文法の書き取り欄で共用）。
+   文法は例文ごとに欄があるため、画面に近づいた欄から初期化して
+   キャンバスのメモリを節約する。書いた内容は単語メモと同じ保存先に入る。 */
+var padObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){
+      padObserver.unobserve(en.target);
+      if(en.target._padInit) en.target._padInit();
+    }
+  });
+}, { rootMargin: '600px 0px' }) : null;
+function unobservePads(container){
+  if(!padObserver || !container) return;
+  container.querySelectorAll('canvas.pad').forEach(function(c){ padObserver.unobserve(c); });
+}
+function setupPad(canvas, key){
+  var W = Number(canvas.getAttribute('data-w')) || 900;
+  var H = Number(canvas.getAttribute('data-h')) || 420;
+  var ctx = null, initialized = false;
+  var mode = 'pen', width = 4, activePointer = null, currentStroke = null, lastX = 0, lastY = 0;
+  function penColor(){ return (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? '#f1f2f7' : '#191c26'; }
+  function drawSegment(strokeMode, strokeWidth, x1, y1, x2, y2){
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if(strokeMode === 'eraser'){ ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 34; }
+    else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = penColor(); ctx.lineWidth = strokeWidth; }
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2 === x1 ? x2 + 0.1 : x2, y2 === y1 ? y2 + 0.1 : y2); ctx.stroke();
+  }
+  function initPad(){
+    if(initialized) return;
+    initialized = true;
+    canvas.width = W; canvas.height = H;
+    ctx = canvas.getContext('2d');
+    /* 保存済みのペンメモを描き直す */
+    (vocabStrokes[key] || []).forEach(function(s){
+      if(s.p.length === 1){ drawSegment(s.m, s.w, s.p[0][0], s.p[0][1], s.p[0][0], s.p[0][1]); return; }
+      for(var i = 1; i < s.p.length; i++){
+        drawSegment(s.m, s.w, s.p[i-1][0], s.p[i-1][1], s.p[i][0], s.p[i][1]);
+      }
+    });
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  canvas._padInit = initPad;
+  function pos(e){ var rc = canvas.getBoundingClientRect(); return [(e.clientX-rc.left)*W/rc.width, (e.clientY-rc.top)*H/rc.height]; }
+  function roundPt(p){ return [Math.round(p[0]*10)/10, Math.round(p[1]*10)/10]; }
+  function afterChange(){
+    saveMemos();
+    if(key.indexOf('grammar:') !== 0) updateVocabStat(document.querySelectorAll('.vocab-card').length);
+  }
+  canvas.addEventListener('pointerdown', function(e){
+    if(activePointer !== null) return;
+    e.preventDefault(); initPad(); activePointer = e.pointerId;
+    var p = pos(e); lastX = p[0]; lastY = p[1];
+    currentStroke = { m:mode, w:(mode === 'eraser' ? 34 : width), p:[roundPt(p)] };
+    drawSegment(mode, width, p[0], p[1], p[0], p[1]);
+    if(canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', function(e){
+    if(activePointer !== e.pointerId || !currentStroke) return;
+    e.preventDefault(); var p = pos(e);
+    if(Math.abs(p[0]-lastX) < 1.5 && Math.abs(p[1]-lastY) < 1.5) return;
+    drawSegment(currentStroke.m, currentStroke.w, lastX, lastY, p[0], p[1]);
+    currentStroke.p.push(roundPt(p));
+    lastX = p[0]; lastY = p[1];
+  });
+  function end(e){
+    if(activePointer !== e.pointerId) return;
+    activePointer = null;
+    if(currentStroke && currentStroke.p.length){
+      if(!vocabStrokes[key]) vocabStrokes[key] = [];
+      vocabStrokes[key].push(currentStroke);
+      afterChange();
+    }
+    currentStroke = null;
+  }
+  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  var tools = canvas.closest('.memo').querySelector('.memo-tools');
+  tools.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return; var act = b.getAttribute('data-act');
+    tools.querySelectorAll('button').forEach(function(x){
+      var a = x.getAttribute('data-act');
+      if((act==='pen'||act==='eraser') && (a==='pen'||a==='eraser')) x.classList.remove('on');
+      if((act==='thin'||act==='thick') && (a==='thin'||a==='thick')) x.classList.remove('on');
+    });
+    if(act !== 'clear') b.classList.add('on');
+    if(act === 'pen') mode = 'pen';
+    else if(act === 'eraser') mode = 'eraser';
+    else if(act === 'thin') width = 4;
+    else if(act === 'thick') width = 9;
+    else if(act === 'clear'){
+      if(ctx) ctx.clearRect(0,0,W,H);
+      delete vocabStrokes[key];
+      afterChange();
+    }
+  });
+  if(padObserver) padObserver.observe(canvas); else initPad();
+}
+
+function renderVocab(items){
+  var list = document.getElementById('vocabList');
+  unobservePads(list);
+  if(!items.length){ list.innerHTML = '<div class="card empty"><div class="kr">단어</div><h3>見つかりませんでした</h3><p class="small">別の言葉で検索してみてください。</p></div>'; updateVocabStat(0); return; }
+  list.innerHTML = items.map(function(item){
+    var w = item.word, key = vocabKey(item.cat, w[0]);
+    return '<article class="vocab-card"><div>'
+      + '<div class="vocab-head"><div class="vocab-word kr">' + esc(w[0]) + '</div><div class="vocab-no">' + esc(VOCAB[item.cat].name) + ' ／ No.' + (item.no+1) + '</div></div>'
+      + '<div class="vocab-mean">' + esc(w[1]) + '</div>'
+      + '<div class="controls"><button type="button" class="btn primary" data-say="' + esc(w[0]) + '">▶ 単語を聞く</button></div>'
+      + '<div class="vocab-ex"><div class="kr">' + esc(w[2]) + '</div><div class="jp">' + esc(w[3]) + '</div>'
+      + '<div class="controls"><button type="button" class="btn" data-say="' + esc(w[2]) + '">▶ 例文を聞く</button></div></div>'
+      + recorderHTML('vocab:' + key)
+      + '</div><div class="memo"><h3>メモ — ペンでここに書いてください</h3>'
+      + '<div class="memo-tools"><button type="button" data-act="pen" class="on">ペン</button><button type="button" data-act="eraser">消しゴム</button><button type="button" data-act="thin" class="on">細く</button><button type="button" data-act="thick">太く</button><button type="button" data-act="clear">全部消す</button></div>'
+      + '<canvas class="pad" data-key="' + esc(key) + '" aria-label="' + esc(w[0]) + 'のペンメモ欄"></canvas>'
+      + '<input type="text" data-text-key="' + esc(key) + '" placeholder="文字メモ（任意）— 例：覚え方、似ている単語" value="' + esc(vocabTexts[key] || '') + '">'
+      + '</div></article>';
+  }).join('');
+  list.querySelectorAll('canvas.pad').forEach(function(canvas){ setupPad(canvas, canvas.getAttribute('data-key')); });
+  list.querySelectorAll('input[data-text-key]').forEach(function(input){
+    input.addEventListener('input', function(){
+      var key = input.getAttribute('data-text-key');
+      if(input.value) vocabTexts[key] = input.value; else delete vocabTexts[key];
+      scheduleSaveMemos();
+      updateVocabStat(document.querySelectorAll('.vocab-card').length);
+    });
+    input.addEventListener('blur', function(){ if(memoSaveTimer) saveMemos(); });
+  });
+  updateVocabStat(items.length);
+  refreshRecorders();
+}
+function renderVocabCategory(){
+  document.querySelectorAll('#vocabNav button').forEach(function(b,i){ b.classList.toggle('active', i === vocabCat); });
+  renderVocab(VOCAB[vocabCat].words.map(function(w,i){ return {cat:vocabCat, no:i, word:w}; }));
+}
+document.getElementById('vocabNav').innerHTML = VOCAB.map(function(c,i){
+  return '<button type="button" data-vocab-cat="' + i + '">' + (i+1) + ' ' + esc(c.name) + ' <span class="kr">' + esc(c.kr) + '</span></button>';
+}).join('');
+document.getElementById('vocabNav').addEventListener('click', function(e){
+  var b = e.target.closest('[data-vocab-cat]'); if(!b) return;
+  vocabCat = Number(b.getAttribute('data-vocab-cat'));
+  document.getElementById('vocabSearch').value = '';
+  renderVocabCategory();
+});
+document.getElementById('vocabSearch').addEventListener('input', function(){
+  var q = this.value.trim().toLowerCase();
+  if(!q){ renderVocabCategory(); return; }
+  document.querySelectorAll('#vocabNav button').forEach(function(b){ b.classList.remove('active'); });
+  var found = [];
+  VOCAB.forEach(function(c,ci){ c.words.forEach(function(w,i){
+    if((w[0] + ' ' + w[1] + ' ' + w[2] + ' ' + w[3]).toLowerCase().indexOf(q) !== -1) found.push({cat:ci,no:i,word:w});
+  }); });
+  renderVocab(found.slice(0,40));
+});
+document.getElementById('toggleMeanings').addEventListener('click', function(){
+  var list = document.getElementById('vocabList');
+  list.classList.toggle('hide-meanings');
+  this.textContent = list.classList.contains('hide-meanings') ? '意味を見る' : '意味を隠す';
+});
+renderVocabCategory();
+
+/* ---- 文法 ---- */
+var GRAMMAR_UNITS = ['文の基本','動詞・形容詞','つなぐ・未来・可能','日常表現'];
+var GRAMMAR = [
+ [0,'이에요 / 예요','「〜です」','名詞の後ろにつけて「〜です」と言います。日本語の「です」とほぼ同じ働きです。','名詞にパッチムがある → <span class="kr">이에요</span> ／ パッチムがない → <span class="kr">예요</span>',[['저는 학생이에요.','私は学生です。','난 학생이야.'],['이것은 사과예요.','これはりんごです。','이거 사과야.'],['여기는 학교예요.','ここは学校です。','여긴 학교야.']],'形容詞にはつけません。「大きいです」は <span class="kr">커요</span> のように、形容詞そのものを活用させます。'],
+ [0,'은 / 는','「〜は」（話題）','文の話題を示す助詞です。日本語の「は」に当たります。','名詞にパッチムがある → <span class="kr">은</span> ／ パッチムがない → <span class="kr">는</span>',[['저는 일본 사람이에요.','私は日本人です。','나는 일본 사람이야.'],['오늘은 바빠요.','今日は忙しいです。','오늘은 바빠.'],['커피는 맛있어요.','コーヒーはおいしいです。','커피는 맛있어.']],'「〜が」と言いたいときは次の <span class="kr">이/가</span> を使います。まず「は＝<span class="kr">은/는</span>」と覚えれば大丈夫です。'],
+ [0,'이 / 가','「〜が」（主語）','主語を示す助詞です。新しい情報や「誰が・何が」をはっきり言うときに使います。','名詞にパッチムがある → <span class="kr">이</span> ／ パッチムがない → <span class="kr">가</span>',[['비가 와요.','雨が降ります。','비가 와.'],['시간이 없어요.','時間がありません。','시간이 없어.'],['누가 왔어요?','誰が来ましたか。','누가 왔어?']],'<span class="kr">누구</span>（誰）に <span class="kr">가</span> がつくと <span class="kr">누가</span> という形になります。'],
+ [0,'을 / 를','「〜を」（目的語）','動作の対象を示す助詞です。日本語の「を」に当たります。','名詞にパッチムがある → <span class="kr">을</span> ／ パッチムがない → <span class="kr">를</span>',[['밥을 먹어요.','ご飯を食べます。','밥 먹어.'],['영화를 봐요.','映画を見ます。','영화 봐.'],['한국어를 공부해요.','韓国語を勉強します。','한국어 공부해.']],'会話では省略されることも多いですが、書くときや丁寧に言うときはつけるのが基本です。'],
+ [0,'에','「〜に・〜へ」','場所・方向・時間を表します。「〜へ行く」「〜時に」「〜にいる／ある」で使います。','名詞 ＋ <span class="kr">에</span>',[['학교에 가요.','学校へ行きます。','학교 가.'],['세 시에 만나요.','3時に会います。','세 시에 만나.'],['집에 있어요.','家にいます。','집에 있어.']],'動作をする場所には <span class="kr">에</span> ではなく <span class="kr">에서</span> を使います。'],
+ [0,'에서','「〜で・〜から」','動作が行われる場所を表します。「〜から来る」の出発点にも使います。','名詞 ＋ <span class="kr">에서</span>',[['학교에서 공부해요.','学校で勉強します。','학교에서 공부해.'],['카페에서 커피를 마셔요.','カフェでコーヒーを飲みます。','카페에서 커피 마셔.'],['일본에서 왔어요.','日本から来ました。','일본에서 왔어.']],'「学校にいます」は存在なので <span class="kr">학교에 있어요</span>、「学校で勉強します」は動作なので <span class="kr">학교에서 공부해요</span> です。'],
+ [1,'아요 / 어요','丁寧な現在形「〜ます・〜です」','動詞・形容詞を丁寧に言う基本形です。日常会話で一番よく使います。','語幹の最後の母音が ㅏ・ㅗ → <span class="kr">아요</span> ／ それ以外 → <span class="kr">어요</span> ／ <span class="kr">하다 → 해요</span>',[['학교에 가요.','学校へ行きます。','학교 가.'],['밥을 먹어요.','ご飯を食べます。','밥 먹어.'],['한국어를 공부해요.','韓国語を勉強します。','한국어 공부해.']],'<span class="kr">보다 → 봐요</span>、<span class="kr">오다 → 와요</span> のように縮まる形も多いので、よく使う動詞は音のかたまりで覚えましょう。'],
+ [1,'았어요 / 었어요','過去形「〜ました・〜でした」','すでに終わったことを言います。','語幹の最後の母音が ㅏ・ㅗ → <span class="kr">았어요</span> ／ それ以外 → <span class="kr">었어요</span> ／ <span class="kr">하다 → 했어요</span>',[['어제 학교에 갔어요.','昨日、学校へ行きました。','어제 학교 갔어.'],['밥을 먹었어요.','ご飯を食べました。','밥 먹었어.'],['한국어를 공부했어요.','韓国語を勉強しました。','한국어 공부했어.']],'現在形の <span class="kr">아요/어요</span> に過去の印が入った形です。まず「<span class="kr">갔어요・먹었어요・했어요</span>」を覚えると応用しやすいです。'],
+ [1,'고 싶어요','「〜したいです」','自分の希望を言います。動詞の語幹につけます。','動詞の語幹 ＋ <span class="kr">고 싶어요</span>',[['한국에 가고 싶어요.','韓国へ行きたいです。','한국 가고 싶어.'],['커피를 마시고 싶어요.','コーヒーを飲みたいです。','커피 마시고 싶어.'],['쉬고 싶어요.','休みたいです。','쉬고 싶어.']],'相手に「〜したいですか」と聞くときも <span class="kr">가고 싶어요?</span> と言えます。'],
+ [1,'안 / 지 않아요','否定「〜しません・〜くないです」','動詞・形容詞を否定します。<span class="kr">안</span> は短い言い方、<span class="kr">지 않아요</span> は少し丁寧で書き言葉にも合います。','<span class="kr">안</span> ＋ 動詞・形容詞 ／ 語幹 ＋ <span class="kr">지 않아요</span>',[['오늘은 학교에 안 가요.','今日は学校へ行きません。','오늘 학교 안 가.'],['커피를 마시지 않아요.','コーヒーを飲みません。','커피 안 마셔.'],['이 김치는 맵지 않아요.','このキムチは辛くないです。','이 김치 안 매워.']],'<span class="kr">공부하다</span> のような「名詞＋<span class="kr">하다</span>」は <span class="kr">공부 안 해요</span> と言うのが自然です。'],
+ [1,'못 / 지 못해요','「〜できません」','能力や事情でできないことを言います。','<span class="kr">못</span> ＋ 動詞 ／ 動詞の語幹 ＋ <span class="kr">지 못해요</span>',[['한국어를 못해요.','韓国語ができません。','한국어 못해.'],['오늘은 가지 못해요.','今日は行けません。','오늘 못 가.'],['매운 음식을 못 먹어요.','辛い食べ物が食べられません。','매운 거 못 먹어.']],'「しない」ではなく「できない」です。否定の <span class="kr">안</span> と区別しましょう。'],
+ [1,'고 있어요','進行形「〜しています」','今まさに行っている動作を表します。','動詞の語幹 ＋ <span class="kr">고 있어요</span>',[['한국어를 공부하고 있어요.','韓国語を勉強しています。','한국어 공부하고 있어.'],['비가 오고 있어요.','雨が降っています。','비 오고 있어.'],['친구를 기다리고 있어요.','友だちを待っています。','친구 기다리고 있어.']],'「知っています」は進行形にせず <span class="kr">알아요</span> と言います。'],
+ [2,'고','「〜して、〜くて」','2つの動作や状態をつなぎます。日本語の「〜して」「〜くて」に近いです。','語幹 ＋ <span class="kr">고</span>',[['밥을 먹고 커피를 마셔요.','ご飯を食べて、コーヒーを飲みます。','밥 먹고 커피 마셔.'],['이 방은 크고 깨끗해요.','この部屋は大きくてきれいです。','이 방 크고 깨끗해.'],['아침에 일어나고 밥을 먹어요.','朝起きて、ご飯を食べます。','아침에 일어나고 밥 먹어.']],'順番や理由をはっきり言いたいときは <span class="kr">아서/어서</span> を使うこともあります。'],
+ [2,'지만','「〜ですが、〜けれど」','前の内容と反対のことを続けます。','語幹 ＋ <span class="kr">지만</span>',[['비싸지만 맛있어요.','高いですが、おいしいです。','비싸지만 맛있어.'],['한국어는 어렵지만 재미있어요.','韓国語は難しいですが、面白いです。','한국어 어렵지만 재밌어.'],['바쁘지만 행복해요.','忙しいですが、幸せです。','바쁘지만 행복해.']],'名詞の後ろでは <span class="kr">학생이지만</span>（学生ですが）のように <span class="kr">이지만</span> になります。'],
+ [2,'아서 / 어서','理由・順序「〜ので、〜して」','理由を言ったり、前の動作のあとに次の動作をしたりするときに使います。','語幹の最後の母音が ㅏ・ㅗ → <span class="kr">아서</span> ／ それ以外 → <span class="kr">어서</span> ／ <span class="kr">하다 → 해서</span>',[['비가 와서 집에 있어요.','雨が降っているので、家にいます。','비 와서 집에 있어.'],['피곤해서 쉬고 싶어요.','疲れているので、休みたいです。','피곤해서 쉬고 싶어.'],['학교에 가서 공부해요.','学校へ行って、勉強します。','학교 가서 공부해.']],'理由の文では、後ろに命令や誘い（<span class="kr">가세요・가요</span> など）を置かないのが基本です。'],
+ [2,'(으)면','仮定「〜れば、〜たら」','条件を表します。「時間があれば」「雨が降れば」のような言い方です。','パッチムがある → <span class="kr">으면</span> ／ パッチムがない・ㄹパッチム → <span class="kr">면</span>',[['시간이 있으면 만나요.','時間があれば、会いましょう。','시간 있으면 만나자.'],['비가 오면 집에 있어요.','雨が降れば、家にいます。','비 오면 집에 있어.'],['한국에 가면 김치를 먹어요.','韓国へ行ったら、キムチを食べます。','한국 가면 김치 먹어.']],'名詞の後ろでは <span class="kr">학생이면</span>（学生なら）となります。'],
+ [2,'(으)ㄹ 거예요','未来・予定「〜つもりです、〜でしょう」','これからすることや予定を言います。','パッチムがある → <span class="kr">을 거예요</span> ／ パッチムがない → <span class="kr">ㄹ 거예요</span>',[['내일 한국에 갈 거예요.','明日、韓国へ行くつもりです。','내일 한국 갈 거야.'],['영화를 볼 거예요.','映画を見るつもりです。','영화 볼 거야.'],['집에서 쉴 거예요.','家で休むつもりです。','집에서 쉴 거야.']],'発音は「コエヨ」に近く聞こえます。文字通り読まなくて大丈夫です。'],
+ [2,'(으)ㄹ 수 있어요','可能「〜できます」','能力や可能性を表します。できないときは <span class="kr">수 없어요</span> です。','パッチムがある → <span class="kr">을 수 있어요</span> ／ パッチムがない → <span class="kr">ㄹ 수 있어요</span>',[['한국어를 말할 수 있어요.','韓国語を話すことができます。','한국어 할 수 있어.'],['수영할 수 있어요.','泳ぐことができます。','수영할 수 있어.'],['오늘 만날 수 있어요.','今日、会うことができます。','오늘 만날 수 있어.']],'短く言う <span class="kr">못</span> と同じ意味ですが、こちらは理由や可能性をはっきり言うときに便利です。'],
+ [3,'주세요','「〜ください」','物をお願いしたり、動作をお願いしたりします。お店で特によく使います。','名詞 ＋ <span class="kr">주세요</span> ／ 動詞の語幹 ＋ <span class="kr">아/어 주세요</span>',[['물 주세요.','水をください。','물 줘.'],['메뉴를 보여 주세요.','メニューを見せてください。','메뉴 보여 줘.'],['천천히 말해 주세요.','ゆっくり話してください。','천천히 말해 줘.']],'「水をください」は <span class="kr">물을 주세요</span> でも <span class="kr">물 주세요</span> でも通じます。'],
+ [3,'(으)세요','丁寧な命令・勧め「〜してください」','相手に丁寧に動作を勧めます。店員さんや年上の人にも使えます。','パッチムがある → <span class="kr">으세요</span> ／ パッチムがない → <span class="kr">세요</span>',[['여기에 앉으세요.','ここに座ってください。','여기 앉아.'],['여기에 쓰세요.','ここに書いてください。','여기 써.'],['조심하세요.','気をつけてください。','조심해.']],'<span class="kr">ㄹ</span> パッチムの動詞は <span class="kr">ㄹ</span> が落ちます（<span class="kr">만들다 → 만드세요</span>）。'],
+ [3,'지 마세요','禁止「〜しないでください」','相手にしないよう丁寧にお願いします。','動詞の語幹 ＋ <span class="kr">지 마세요</span>',[['걱정하지 마세요.','心配しないでください。','걱정하지 마.'],['여기에서 사진을 찍지 마세요.','ここで写真を撮らないでください。','여기서 사진 찍지 마.'],['늦지 마세요.','遅れないでください。','늦지 마.']],'友だち同士の軽い言い方は <span class="kr">하지 마</span> ですが、まずは丁寧な形を覚えましょう。'],
+ [3,'아야 / 어야 해요','義務「〜しなければなりません」','必要なこと、しなければならないことを言います。','語幹の最後の母音が ㅏ・ㅗ → <span class="kr">아야 해요</span> ／ それ以外 → <span class="kr">어야 해요</span> ／ <span class="kr">하다 → 해야 해요</span>',[['병원에 가야 해요.','病院へ行かなければなりません。','병원 가야 돼.'],['숙제를 해야 해요.','宿題をしなければなりません。','숙제 해야 돼.'],['일찍 일어나야 해요.','早く起きなければなりません。','일찍 일어나야 돼.']],'会話では <span class="kr">가야 돼요</span> ともよく言います。意味は同じです。'],
+ [3,'보다 더 / 제일','比較・最上級「〜より、〜が一番」','2つを比べるときは <span class="kr">보다 더</span>、一番を言うときは <span class="kr">제일</span> を使います。','名詞 ＋ <span class="kr">보다 더</span> ＋ 形容詞 ／ <span class="kr">제일</span> ＋ 形容詞', [['지하철이 버스보다 더 빨라요.','地下鉄がバスより速いです。','지하철이 버스보다 더 빨라.'],['오늘이 어제보다 더 추워요.','今日が昨日より寒いです。','오늘 어제보다 더 추워.'],['김치가 제일 맛있어요.','キムチが一番おいしいです。','김치가 제일 맛있어.']],'<span class="kr">더</span> は省略できることもありますが、つけると比較がはっきりします。'],
+ [3,'같아요','推量・同じ「〜ようです、〜と同じです」','見た目や状況から推測するときと、同じだと言うときに使います。','動詞 ＋ <span class="kr">(으)ㄹ 것 같아요</span> ／ 名詞 ＋ <span class="kr">와/과 같아요</span>',[['비가 올 것 같아요.','雨が降りそうです。','비 올 것 같아.'],['맛있을 것 같아요.','おいしそうです。','맛있을 것 같아.'],['이 가방은 제 가방과 같아요.','このかばんは私のかばんと同じです。','이 가방 내 거랑 똑같아.']],'形容詞では <span class="kr">맛있을 것 같아요</span> のように、形が少し変わるものもあります。例文ごと覚えるのがおすすめです。']
+];
+var grammarUnit = -1;
+function renderGrammar(){
+  document.querySelectorAll('#grammarNav button').forEach(function(b){ b.classList.toggle('active', Number(b.getAttribute('data-grammar-unit')) === grammarUnit); });
+  var items = GRAMMAR.filter(function(g){ return grammarUnit === -1 || g[0] === grammarUnit; });
+  var list = document.getElementById('grammarList');
+  unobservePads(list);
+  list.innerHTML = items.map(function(g){
+    var no = GRAMMAR.indexOf(g) + 1;
+    return '<article class="grammar-card"><div class="grammar-top"><span class="grammar-form kr">' + esc(g[1]) + '</span><span class="grammar-title">' + esc(g[2]) + '</span><span class="unit-tag">' + no + ' ／ ' + esc(GRAMMAR_UNITS[g[0]]) + '</span></div>'
+      + '<p>' + g[3] + '</p><div class="rule"><b>作り方：</b>' + g[4] + '</div>'
+      + '<div class="grammar-examples">' + g[5].map(function(ex,ei){
+          var padKey = 'grammar:' + no + ':' + ei;
+          return '<div class="grammar-ex"><div class="ex-main">'
+            + '<div class="ex-line"><span class="speech-tag polite">丁寧</span><span class="kr">' + esc(ex[0]) + '</span></div>'
+            + (ex[2] ? '<div class="ex-line banmal"><span class="speech-tag casual">タメ口</span><span class="kr">' + esc(ex[2]) + '</span></div>' : '')
+            + '<div class="jp">' + esc(ex[1]) + '</div>' + recorderHTML(padKey)
+            + '</div><div class="ex-pad memo"><h3>書く練習 — ペンでここに書いてください</h3>'
+            + '<div class="memo-tools"><button type="button" data-act="pen" class="on">ペン</button><button type="button" data-act="eraser">消しゴム</button><button type="button" data-act="thin" class="on">細く</button><button type="button" data-act="thick">太く</button><button type="button" data-act="clear">全部消す</button></div>'
+            + '<div class="pad-wrap"><canvas class="pad grammar-pad" data-w="720" data-h="336" data-key="' + esc(padKey) + '" aria-label="' + esc(ex[0]) + ' の書き取り欄"></canvas>'
+            + '<div class="pad-listen">'
+            + '<button type="button" class="listen-polite" data-say="' + esc(ex[0]) + '" aria-label="丁寧な例文を聞く">▶ 丁寧</button>'
+            + (ex[2] ? '<button type="button" class="listen-casual" data-say="' + esc(ex[2]) + '" aria-label="タメ口の例文を聞く">▶ タメ口</button>' : '')
+            + '</div></div></div></div>';
+        }).join('') + '</div>'
+      + '<div class="tip">' + g[6] + '</div></article>';
+  }).join('');
+  list.querySelectorAll('canvas.pad').forEach(function(canvas){ setupPad(canvas, canvas.getAttribute('data-key')); });
+  refreshRecorders();
+}
+document.getElementById('grammarNav').innerHTML = '<button type="button" data-grammar-unit="-1">すべて</button>' + GRAMMAR_UNITS.map(function(u,i){
+  return '<button type="button" data-grammar-unit="' + i + '">' + (i+1) + ' ' + esc(u) + '</button>';
+}).join('');
+document.getElementById('grammarNav').addEventListener('click', function(e){
+  var b = e.target.closest('[data-grammar-unit]'); if(!b) return;
+  grammarUnit = Number(b.getAttribute('data-grammar-unit'));
+  renderGrammar();
+});
+renderGrammar();
+
+/* ---- 復習テスト（開くたび・押すたびにランダムな5問） ---- */
+var quiz = null;
+function shuffleArr(arr){
+  var a = arr.slice();
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function pickChoices(correct, pool){
+  var seen = {}, distractors = [];
+  shuffleArr(pool).forEach(function(text){
+    if(text !== correct && !seen[text] && distractors.length < 3){
+      seen[text] = true; distractors.push(text);
+    }
+  });
+  var choices = shuffleArr([correct].concat(distractors));
+  return { choices: choices, answer: choices.indexOf(correct) };
+}
+function makeVocabQuestion(item){
+  var w = item.word;
+  var sameCat = VOCAB[item.cat].words;
+  var explanation = w[0] + ' ＝ ' + w[1] + '　／　例：' + w[2] + '（' + w[3] + '）';
+  if(Math.random() < 0.5){
+    var c1 = pickChoices(w[1], sameCat.map(function(x){ return x[1]; }));
+    return { kind:'単語', label:'この単語の意味は？', prompt:w[0], promptKr:true, say:w[0],
+             choices:c1.choices, answer:c1.answer, choiceKr:false, explanation:explanation };
+  }
+  var c2 = pickChoices(w[0], sameCat.map(function(x){ return x[0]; }));
+  return { kind:'単語', label:'この意味の韓国語は？', prompt:w[1], promptKr:false, say:'',
+           choices:c2.choices, answer:c2.answer, choiceKr:true, explanation:explanation };
+}
+function makeGrammarQuestion(g){
+  var ex = g[5][Math.floor(Math.random() * g[5].length)];
+  var explanation = g[1] + ' ' + g[2] + '　／　例：' + ex[0] + '（' + ex[1] + '）';
+  var type = Math.floor(Math.random() * 3);
+  if(type === 0){
+    var jpPool = [];
+    GRAMMAR.forEach(function(x){ x[5].forEach(function(e){ jpPool.push(e[1]); }); });
+    var c1 = pickChoices(ex[1], jpPool);
+    return { kind:'文法', label:'この文の意味は？', prompt:ex[0], promptKr:true, say:ex[0],
+             choices:c1.choices, answer:c1.answer, choiceKr:false, explanation:explanation };
+  }
+  if(type === 1){
+    var c2 = pickChoices(g[2], GRAMMAR.map(function(x){ return x[2]; }));
+    return { kind:'文法', label:'この文法の意味は？', prompt:g[1], promptKr:true, say:'',
+             choices:c2.choices, answer:c2.answer, choiceKr:false, explanation:explanation };
+  }
+  var krPool = [];
+  GRAMMAR.forEach(function(x){ x[5].forEach(function(e){ krPool.push(e[0]); }); });
+  var c3 = pickChoices(ex[0], krPool);
+  return { kind:'文法', label:'この意味の韓国語の文は？', prompt:ex[1], promptKr:false, say:'',
+           choices:c3.choices, answer:c3.answer, choiceKr:true, explanation:explanation };
+}
+function startReview(){
+  var vocabCount = 2 + Math.floor(Math.random() * 2); /* 単語2〜3問＋文法2〜3問＝5問 */
+  var flat = [];
+  VOCAB.forEach(function(c, ci){ c.words.forEach(function(w){ flat.push({ cat:ci, word:w }); }); });
+  var seenWord = {}, vocabItems = [];
+  shuffleArr(flat).forEach(function(item){
+    if(!seenWord[item.word[0]] && vocabItems.length < vocabCount){
+      seenWord[item.word[0]] = true; vocabItems.push(item);
+    }
+  });
+  var grammarItems = shuffleArr(GRAMMAR).slice(0, 5 - vocabCount);
+  var questions = shuffleArr(
+    vocabItems.map(makeVocabQuestion).concat(grammarItems.map(makeGrammarQuestion))
+  );
+  quiz = { questions:questions, idx:0, score:0, picked:-1 };
+  renderQuizQuestion();
+}
+function renderQuizQuestion(){
+  var area = document.getElementById('quizArea');
+  if(!area || !quiz) return;
+  var q = quiz.questions[quiz.idx];
+  var answered = quiz.picked !== -1;
+  var marks = ['ア','イ','ウ','エ'];
+  area.innerHTML = '<div class="quiz-card">'
+    + '<div class="quiz-top"><span>' + (quiz.idx + 1) + ' / ' + quiz.questions.length + '問目</span>'
+    + '<span class="quiz-kind">' + esc(q.kind) + 'の問題</span>'
+    + '<span>正解 ' + quiz.score + '問</span></div>'
+    + '<div class="quiz-progress" aria-hidden="true"><span style="width:' + Math.round((quiz.idx + (answered ? 1 : 0)) / quiz.questions.length * 100) + '%"></span></div>'
+    + '<p class="quiz-label">' + esc(q.label) + '</p>'
+    + '<div class="quiz-prompt' + (q.promptKr ? ' kr' : ' jp') + '">' + esc(q.prompt) + '</div>'
+    + (q.say ? '<div class="quiz-listen"><button type="button" class="btn" data-say="' + esc(q.say) + '">▶ 聞く</button></div>' : '')
+    + '<div class="quiz-choices">' + q.choices.map(function(choice, i){
+        var cls = 'choice';
+        var mark = marks[i];
+        if(answered){
+          if(i === q.answer){ cls += ' correct'; mark = '○'; }
+          else if(i === quiz.picked){ cls += ' wrong'; mark = '×'; }
+          else cls += ' dim';
+        }
+        return '<button type="button" class="' + cls + '" data-choice="' + i + '"' + (answered ? ' disabled' : '') + '>'
+          + '<span class="mark" aria-hidden="true">' + mark + '</span>'
+          + '<span' + (q.choiceKr ? ' class="kr"' : '') + '>' + esc(choice) + '</span></button>';
+      }).join('') + '</div>'
+    + '<div class="quiz-feedback ' + (answered ? (quiz.picked === q.answer ? 'ok' : 'ng') : '') + '" role="status" aria-live="polite"' + (answered ? '' : ' hidden') + '>'
+    + (answered
+        ? '<p class="verdict">' + (quiz.picked === q.answer ? '○ 正解！' : '× 残念…') + '</p>'
+          + (quiz.picked === q.answer ? '' : '<p>正解は「<strong' + (q.choiceKr ? ' class="kr"' : '') + '>' + esc(q.choices[q.answer]) + '</strong>」です。</p>')
+          + '<p>' + esc(q.explanation) + '</p>'
+        : '')
+    + '</div>'
+    + '<div class="quiz-actions">'
+    + (answered ? '<button type="button" class="btn primary" data-quiz-next>' + (quiz.idx + 1 < quiz.questions.length ? '次の問題へ' : '結果を見る') + '</button>' : '')
+    + '<button type="button" class="btn" data-quiz-restart>新しい5問に変える</button>'
+    + '<span class="small">※ 押すたびに問題がランダムに変わります</span>'
+    + '</div></div>';
+}
+function renderQuizResult(){
+  var area = document.getElementById('quizArea');
+  if(!area || !quiz) return;
+  var total = quiz.questions.length;
+  var msg = quiz.score === total ? '全問正解です。すごい！この調子で進めましょう。'
+    : quiz.score >= 4 ? 'よくできました。あと少しで全問正解です。'
+    : quiz.score >= 3 ? 'いい感じです。間違えたところを単語・文法で見直してみましょう。'
+    : '大丈夫、ここからです。単語と文法を見直して、もう一度挑戦してみましょう。';
+  area.innerHTML = '<div class="quiz-card" style="text-align:center">'
+    + '<p class="quiz-label">結果</p>'
+    + '<div class="quiz-score"><span>' + quiz.score + '</span> / ' + total + '問正解</div>'
+    + '<p style="margin:6px 0 0">' + esc(msg) + '</p>'
+    + '<div class="quiz-actions" style="justify-content:center">'
+    + '<button type="button" class="btn primary" data-quiz-restart>新しい5問で復習する</button>'
+    + '</div>'
+    + '<p class="small" style="margin:10px 0 0">※ 押すたびに問題がランダムに変わります</p>'
+    + '</div>';
+}
+document.getElementById('quizArea').addEventListener('click', function(e){
+  var restart = e.target.closest('[data-quiz-restart]');
+  if(restart){ startReview(); return; }
+  var next = e.target.closest('[data-quiz-next]');
+  if(next && quiz){
+    if(quiz.idx + 1 < quiz.questions.length){ quiz.idx++; quiz.picked = -1; renderQuizQuestion(); }
+    else renderQuizResult();
+    return;
+  }
+  var choice = e.target.closest('[data-choice]');
+  if(choice && quiz && quiz.picked === -1){
+    quiz.picked = Number(choice.getAttribute('data-choice'));
+    if(quiz.picked === quiz.questions[quiz.idx].answer) quiz.score++;
+    renderQuizQuestion();
+  }
+});
+
+/* ---- 科目・ステップ切替 ---- */
+function showView(name){
+  document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('show'); });
+  document.getElementById('view-'+name).classList.add('show');
+  if(name === 'review') startReview(); /* 復習を押すたびにランダムな新しい5問 */
+  document.querySelectorAll('.subj').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-subj')===name); });
+  var view = document.getElementById('view-'+name);
+  window.scrollTo({top:Math.max(0, view.offsetTop - 12),behavior:'smooth'});
+}
+document.querySelectorAll('.subj').forEach(function(b){ b.addEventListener('click',function(){ showView(b.getAttribute('data-subj')); }); });
+document.querySelectorAll('[data-goto-hangul]').forEach(function(b){ b.addEventListener('click',function(){ showView('hangul'); }); });
+refreshRecorders();
+document.querySelectorAll('.stepnav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.stepnav button').forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active');
+    document.querySelectorAll('.step').forEach(function(p){ p.classList.toggle('show', p.getAttribute('data-panel')===b.getAttribute('data-step')); });
+  });
+});
+</script>
+</body>
+</html>
