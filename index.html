@@ -125,7 +125,12 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 8px}
 .memo-tools button{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700;min-height:40px}
 .memo-tools button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 canvas.pad{display:block;width:100%;height:210px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;touch-action:none;cursor:crosshair;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 35px}
-.memo input[type="text"]{width:100%;margin-top:8px;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
+/* iOS Safari는 길게 누르거나 끌면 필기칸 주변을 텍스트 블록으로 선택해 버린다.
+   메모 영역 전체에서 선택과 콜아웃(복사 메뉴)을 막고, 문자 메모 입력칸만 예외로 둔다. */
+.memo,.memo h3,.memo-tools,.memo-tools button,.pad-wrap,.pad-listen,.pad-listen button,canvas.pad{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.memo input[type="text"]{width:100%;margin-top:8px;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px;-webkit-user-select:text;user-select:text}
+/* 그리는 동안에는 손가락이 칸 밖으로 나가도 페이지 어디에도 블록 선택이 생기지 않게 한다 */
+body.drawing,body.drawing *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 .grammar-list{display:grid;gap:16px}
 .grammar-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px}
 .grammar-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
@@ -987,9 +992,17 @@ function setupPad(canvas, key){
     scheduleSaveMemos();
     if(key.indexOf('grammar:') !== 0) updateVocabStat();
   }
+  /* 길게 누르기·끌기로 생기는 텍스트 블록 선택과 복사 메뉴를 원천 차단 */
+  ['selectstart','contextmenu','dragstart'].forEach(function(type){
+    canvas.addEventListener(type, function(e){ e.preventDefault(); });
+  });
+  canvas.addEventListener('touchstart', function(e){ e.preventDefault(); }, { passive:false });
   canvas.addEventListener('pointerdown', function(e){
     if(activePointer !== null) return;
     e.preventDefault(); initPad(); activePointer = e.pointerId;
+    document.body.classList.add('drawing');
+    var sel = window.getSelection && window.getSelection();
+    if(sel && sel.removeAllRanges) sel.removeAllRanges();
     refreshRect();
     var p = pos(e); lastX = p[0]; lastY = p[1];
     currentStroke = { m:mode, w:(mode === 'eraser' ? 34 : width), p:[roundPt(p)] };
@@ -1014,6 +1027,7 @@ function setupPad(canvas, key){
   function end(e){
     if(activePointer !== e.pointerId) return;
     activePointer = null;
+    document.body.classList.remove('drawing');
     if(currentStroke && currentStroke.p.length){
       if(!vocabStrokes[key]) vocabStrokes[key] = [];
       vocabStrokes[key].push(currentStroke);
