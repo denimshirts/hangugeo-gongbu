@@ -1060,8 +1060,21 @@ function setupPad(canvas, key){
   var W = Number(canvas.getAttribute('data-w')) || 900;
   var H = Number(canvas.getAttribute('data-h')) || 420;
   var ctx = null, initialized = false, inkColor = '#191c26';
+  var paperColor = '#ffffff', lineColor = '#dde2ee';
   var mode = 'pen', width = 4, activePointer = null, currentStroke = null, lastX = 0, lastY = 0;
   var rectLeft = 0, rectTop = 0, scaleX = 1, scaleY = 1;
+  /* 紙の背景はCSSだけでなくキャンバス自体にも描く。透明なキャンバスは
+     Android Chromeで不透明レイヤーに昇格したときに透明部分が黒く表示され、
+     書いている途中で欄全体が真っ黒になることがあるため。
+     消しゴムで削れた部分は下のCSSの紙（同じ色・同じ罫線）が見える。 */
+  function paintPaper(){
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = paperColor;
+    ctx.fillRect(0, 0, W, H);
+    var sy = canvas.clientHeight ? H / canvas.clientHeight : 2;
+    ctx.fillStyle = lineColor;
+    for(var y = 0; y < H; y += 35 * sy) ctx.fillRect(0, y, W, Math.max(1, sy));
+  }
   function drawSegment(strokeMode, strokeWidth, x1, y1, x2, y2){
     if(strokeMode === 'eraser'){ ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 34; }
     else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = inkColor; ctx.lineWidth = strokeWidth; }
@@ -1071,9 +1084,17 @@ function setupPad(canvas, key){
     if(initialized) return;
     initialized = true;
     canvas.width = W; canvas.height = H;
-    ctx = canvas.getContext('2d', { desynchronized:true });
+    /* desynchronized（低遅延）指定は使わない。Androidでは透明キャンバスが
+       黒く表示される原因になるため、通常の描画で十分に速くする。 */
+    ctx = canvas.getContext('2d');
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     inkColor = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? '#f1f2f7' : '#191c26';
+    var cs = window.getComputedStyle ? getComputedStyle(canvas) : null;
+    if(cs){
+      paperColor = cs.getPropertyValue('--surface').trim() || paperColor;
+      lineColor = cs.getPropertyValue('--line').trim() || lineColor;
+    }
+    paintPaper();
     /* 保存済みのペンメモを描き直す（一画をひとつのパスで描く） */
     (vocabStrokes[key] || []).forEach(function(s){
       if(s.m === 'eraser'){ ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 34; }
@@ -1159,7 +1180,7 @@ function setupPad(canvas, key){
     else if(act === 'thin') width = 4;
     else if(act === 'thick') width = 9;
     else if(act === 'clear'){
-      if(ctx) ctx.clearRect(0,0,W,H);
+      if(ctx) paintPaper();
       delete vocabStrokes[key];
       afterChange();
     }
@@ -1358,9 +1379,26 @@ function makeGrammarWriteQuestions(){
 function setupTestPad(canvas){
   var W = 900, H = 460;
   canvas.width = W; canvas.height = H;
-  var ctx = canvas.getContext('2d', { desynchronized:true });
+  /* メモ欄と同じく desynchronized は使わず、紙の背景をキャンバスにも描く
+     （Androidで透明キャンバスが黒く表示されるのを防ぐため）。 */
+  var ctx = canvas.getContext('2d');
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   var inkColor = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? '#f1f2f7' : '#191c26';
+  var paperColor = '#ffffff', lineColor = '#dde2ee';
+  var cs = window.getComputedStyle ? getComputedStyle(canvas) : null;
+  if(cs){
+    paperColor = cs.getPropertyValue('--surface').trim() || paperColor;
+    lineColor = cs.getPropertyValue('--line').trim() || lineColor;
+  }
+  function paintPaper(){
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = paperColor;
+    ctx.fillRect(0, 0, W, H);
+    var sy = canvas.clientHeight ? H / canvas.clientHeight : 2;
+    ctx.fillStyle = lineColor;
+    for(var y = 0; y < H; y += 35 * sy) ctx.fillRect(0, y, W, Math.max(1, sy));
+  }
+  paintPaper();
   var mode = 'pen', width = 4, activePointer = null, lastX = 0, lastY = 0;
   var rectLeft = 0, rectTop = 0, scaleX = 1, scaleY = 1;
   function drawSegment(x1, y1, x2, y2){
@@ -1420,7 +1458,7 @@ function setupTestPad(canvas){
     else if(act === 'eraser') mode = 'eraser';
     else if(act === 'thin') width = 4;
     else if(act === 'thick') width = 9;
-    else if(act === 'clear') ctx.clearRect(0, 0, W, H);
+    else if(act === 'clear') paintPaper();
   });
 }
 function scrollWriteTestIntoView(kind){
